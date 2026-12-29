@@ -44,7 +44,7 @@ body {
   --card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.55);
-  --subtle: rgba(255, 255, 255, 0.3);
+  --subtle: rgba(255, 255, 255, 0.52);
   --radius: 20px;
   --sheet-bg: rgba(42, 42, 40, 0.98);
 }
@@ -471,6 +471,11 @@ select option { background: #1a1a1a; color: #fff; }
 .agree-box.checked { background: #fff; border-color: #fff; }
 .agree-box.checked::after { content: "✓"; font-size: 12px; color: #000; font-weight: 800; }
 .agree-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.agree-row + .agree-detail { margin: -12px 0 24px 32px; }
+.agree-detail p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; }
+.agree-detail strong { color: rgba(255,255,255,.8); font-weight: 700; margin-right: 6px; }
+.inquiry-text { width: 100%; box-sizing: border-box; min-height: 150px; margin: 20px 0 16px; padding: 14px 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; color: #fff; font: inherit; font-size: 14px; line-height: 1.7; text-align: left; resize: none; }
+.inquiry-actions { display: flex; flex-direction: column; gap: 10px; }
 .form-success { display: none; text-align: center; padding: 40px 0; }
 .form-success.visible { display: block; }
 .form-success-icon { font-size: 48px; margin-bottom: 16px; }
@@ -758,7 +763,7 @@ html, body { background: #1e1e1c !important; }
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin-bottom: 10px;
 }
 .compare-before {
@@ -793,7 +798,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   flex-shrink: 0;
   width: 28px;
   padding-top: 3px;
@@ -883,7 +888,7 @@ html, body { background: #1e1e1c !important; }
 }
 .session-sub {
   font-size: 13px;
-  color: rgba(255,255,255,.45);
+  color: rgba(255,255,255,.52);
   margin-bottom: 20px;
   font-weight: 500;
 }
@@ -903,7 +908,7 @@ html, body { background: #1e1e1c !important; }
   content: '→';
   position: absolute;
   left: 0;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.52);
   font-size: 12px;
 }
 
@@ -916,7 +921,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .12em;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin: 0 0 10px;
 }
 .coach-sheet-title {
@@ -976,7 +981,7 @@ html, body { background: #1e1e1c !important; }
 .coach-avatar-q {
   font-size: 28px;
   font-weight: 900;
-  color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.52);
   line-height: 1;
   user-select: none;
 }
@@ -989,7 +994,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .1em;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin-bottom: 5px;
 }
 .coach-name {
@@ -1032,7 +1037,7 @@ html, body { background: #1e1e1c !important; }
 }
 .coach-detail-row:last-child { border-bottom: none; }
 .coach-detail-label {
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.52);
   font-weight: 500;
 }
 .coach-detail-value {
@@ -1225,7 +1230,7 @@ body {
 }
 .class-tag {
   font-size: 11px; font-weight: 700; letter-spacing: .1em;
-  color: rgba(255,255,255,.35); margin-bottom: 12px;
+  color: rgba(255,255,255,.52); margin-bottom: 12px;
 }
 .class-title {
   font-size: clamp(20px,4vw,26px); font-weight: 900;
@@ -1243,13 +1248,13 @@ body {
 .class-info-item strong { color: #fff; font-weight: 800; }
 .class-features { display: flex; flex-direction: column; gap: 10px; }
 .class-feature { font-size: 14px; color: rgba(255,255,255,.7); padding-left: 16px; position: relative; line-height: 1.5; }
-.class-feature::before { content: '→'; position: absolute; left: 0; color: rgba(255,255,255,.35); }
+.class-feature::before { content: '→'; position: absolute; left: 0; color: rgba(255,255,255,.52); }
 
 /* FLOW CARDS */
 .flow-grid { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
 .flow-card { padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 6px; }
 .flow-card:last-child { border-bottom: none; }
-.flow-step-num { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: rgba(255,255,255,.25); }
+.flow-step-num { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: rgba(255,255,255,.52); }
 .flow-title { font-size: clamp(17px,3.5vw,20px); font-weight: 900; letter-spacing: -.02em; color: #fff; }
 .flow-desc { font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.7; }
 
@@ -1329,7 +1334,7 @@ section, .section { padding-left: 0 !important; padding-right: 0 !important; }
   padding: 10px 12px;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   letter-spacing: .05em;
 }
 .adult-sched-green { background: rgba(74,222,128,.05); }
@@ -1352,7 +1357,7 @@ section, .section { padding-left: 0 !important; padding-right: 0 !important; }
   color: rgba(255,255,255,.5);
   line-height: 1.5;
 }
-.adult-sched-time-col span { color: rgba(255,255,255,.3); }
+.adult-sched-time-col span { color: rgba(255,255,255,.52); }
 .adult-class-name {
   font-size: 13px;
   font-weight: 700;
@@ -1361,7 +1366,7 @@ section, .section { padding-left: 0 !important; padding-right: 0 !important; }
 }
 .adult-class-sub {
   font-size: 10px;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   line-height: 1.4;
 }
 .adult-sched-level-col {
@@ -1397,7 +1402,7 @@ section, .section { padding-left: 0 !important; padding-right: 0 !important; }
   text-align: center;
 }
 .adult-info-icon { font-size: 16px; margin-bottom: 4px; }
-.adult-info-label { font-size: 10px; color: rgba(255,255,255,.35); margin-bottom: 2px; }
+.adult-info-label { font-size: 10px; color: rgba(255,255,255,.52); margin-bottom: 2px; }
 .adult-info-val { font-size: 13px; font-weight: 700; color: #fff; }
 
 
@@ -1450,7 +1455,7 @@ img, iframe, video {
 }
 
 </style>
-<style>.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
+<style>body{word-break:keep-all;overflow-wrap:break-word;}.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
 </head>
 <body>
 
@@ -1494,7 +1499,9 @@ img, iframe, video {
           </div>
           <div class="sheet-duration">90분 · 월요일 오후 8:30~10:00</div>
           <div class="sheet-price-rows">
-            <div class="sheet-price-row"><span class="sheet-price-label">가격</span><span class="sheet-price-val">별도 문의</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">1회</span><span class="sheet-price-val">30,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">5회 (한 달 안에 사용)</span><span class="sheet-price-val">140,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">8회 (한 달 안에 사용)</span><span class="sheet-price-val">200,000원</span></div>
           </div>
           <div class="sheet-divider"></div>
           <div class="sheet-includes">
@@ -1503,7 +1510,7 @@ img, iframe, video {
             <div class="sheet-include-item"><div class="sheet-check">✓</div>코치 개별 피드백</div>
           </div>
         </div>
-        <div class="sheet-trial-hint"><div class="sheet-hint-icon">💡</div><div>첫 달 트라이얼 가능. 부담 없이 체험해보세요.</div></div>
+        <div class="sheet-trial-hint"><div class="sheet-hint-icon">💡</div><div>1회 수업으로 먼저 경험해보세요.</div></div>
         <button class="sheet-cta-btn" onclick="closeSheet('amateurSheet');document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">체험 문의하기 →</button>
       </div>
 
@@ -1516,7 +1523,9 @@ img, iframe, video {
           </div>
           <div class="sheet-duration">90분 · 수요일 오후 8:30~10:00</div>
           <div class="sheet-price-rows">
-            <div class="sheet-price-row"><span class="sheet-price-label">가격</span><span class="sheet-price-val">별도 문의</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">1회</span><span class="sheet-price-val">30,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">5회 (한 달 안에 사용)</span><span class="sheet-price-val">140,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">8회 (한 달 안에 사용)</span><span class="sheet-price-val">200,000원</span></div>
           </div>
           <div class="sheet-divider"></div>
           <div class="sheet-includes">
@@ -1538,7 +1547,9 @@ img, iframe, video {
           </div>
           <div class="sheet-duration">90분 · 금요일 오후 8:30~10:00</div>
           <div class="sheet-price-rows">
-            <div class="sheet-price-row"><span class="sheet-price-label">가격</span><span class="sheet-price-val">별도 문의</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">1회</span><span class="sheet-price-val">30,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">5회 (한 달 안에 사용)</span><span class="sheet-price-val">140,000원</span></div>
+            <div class="sheet-price-row"><span class="sheet-price-label">8회 (한 달 안에 사용)</span><span class="sheet-price-val">200,000원</span></div>
           </div>
           <div class="sheet-divider"></div>
           <div class="sheet-includes">
@@ -1625,7 +1636,7 @@ img, iframe, video {
           </div>
         </div>
 
-        <p style="font-size:11px;color:rgba(255,255,255,.3);line-height:1.7;margin-top:4px;">* 가격은 레벨 배정 상담 후 안내드립니다.</p>
+        <p style="font-size:11px;color: rgba(255,255,255,.52);line-height:1.7;margin-top:4px;">* 1회 30,000원 · 5회 140,000원 · 8회 200,000원. 5회와 8회는 한 달 안에 사용합니다.</p>
         <button class="sheet-cta-btn" style="margin-top:20px;" onclick="closeSheet('amateurSheet');document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">체험 문의하기 →</button>
       </div>
 
@@ -1656,7 +1667,7 @@ img, iframe, video {
       <button class="btn-primary" style="max-width:220px;" onclick="openSheet('amateurSheet')">시간표 및 가격 확인</button>
       <button class="btn-secondary" style="max-width:200px;" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">체험 문의하기</button>
     </div>
-    <p class="hero-trust-line hero-el">레벨 무관 참여 가능 · 부담 없는 첫 달 체험</p>
+    <p class="hero-trust-line hero-el">레벨 무관 참여 가능 · 1회 30,000원부터</p>
   </div>
 </section>
 
@@ -1877,48 +1888,43 @@ img, iframe, video {
     </div>
     <div class="pricing-grid reveal" style="transition-delay:.1s;">
       <div class="pricing-card">
-        <div class="pricing-name">성인 입문반</div>
+        <div class="pricing-name">1회</div>
         <div class="pricing-duration">90분 수업</div>
         <div class="pricing-items">
-          <div class="pricing-item"><span class="pricing-item-label">주 1회</span><span class="pricing-item-price">100,000원</span></div>
-          <div class="pricing-item"><span class="pricing-item-label">주 2회</span><span class="pricing-item-price">180,000원</span></div>
+          <div class="pricing-item"><span class="pricing-item-label">회비</span><span class="pricing-item-price">30,000원</span></div>
         </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features">
-          <div class="pricing-feature">기초 드리블·슈팅·수비</div>
-          <div class="pricing-feature">5 vs 5 게임 세션</div>
-          <div class="pricing-feature">코치 개별 피드백</div>
+          <div class="pricing-feature">월 · 수 · 금 오후 8:30~10:00</div>
+          <div class="pricing-feature">입문 · 스킬 · 슈팅 중 선택</div>
         </div>
-        <div class="pricing-trial">첫 달 체험 가능. 부담 없이 시작하세요.</div>
+        <div class="pricing-trial">처음이라면 1회로 먼저 경험해보세요.</div>
       </div>
       <div class="pricing-card featured">
-        <div class="pricing-name">성인 중급반</div>
-        <div class="pricing-duration">90분 수업</div>
+        <div class="pricing-name">5회</div>
+        <div class="pricing-duration">90분 수업 · 회당 28,000원</div>
         <div class="pricing-items">
-          <div class="pricing-item"><span class="pricing-item-label">주 1회</span><span class="pricing-item-price">120,000원</span></div>
-          <div class="pricing-item"><span class="pricing-item-label">주 2회</span><span class="pricing-item-price">210,000원</span></div>
+          <div class="pricing-item"><span class="pricing-item-label">회비</span><span class="pricing-item-price">140,000원</span></div>
         </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features">
-          <div class="pricing-feature">심화 기술 훈련</div>
-          <div class="pricing-feature">게임 전술 이해</div>
-          <div class="pricing-feature">코치 1:1 피드백</div>
+          <div class="pricing-feature">월 · 수 · 금 오후 8:30~10:00</div>
+          <div class="pricing-feature">입문 · 스킬 · 슈팅 중 선택</div>
         </div>
-        <div class="pricing-trial">레벨 테스트 후 반 배정. 상담으로 확인하세요.</div>
+        <div class="pricing-trial">한 달 안에 5회를 사용합니다.</div>
       </div>
       <div class="pricing-card">
-        <div class="pricing-name">성인 게임반</div>
-        <div class="pricing-duration">120분 수업 (게임 중심)</div>
+        <div class="pricing-name">8회</div>
+        <div class="pricing-duration">90분 수업 · 회당 25,000원</div>
         <div class="pricing-items">
-          <div class="pricing-item"><span class="pricing-item-label">주 1회</span><span class="pricing-item-price">80,000원</span></div>
+          <div class="pricing-item"><span class="pricing-item-label">회비</span><span class="pricing-item-price">200,000원</span></div>
         </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features">
-          <div class="pricing-feature">워밍업 + 풀게임</div>
-          <div class="pricing-feature">코치 포인트 피드백</div>
-          <div class="pricing-feature">레벨 무관 참여 가능</div>
+          <div class="pricing-feature">월 · 수 · 금 오후 8:30~10:00</div>
+          <div class="pricing-feature">입문 · 스킬 · 슈팅 중 선택</div>
         </div>
-        <div class="pricing-trial">농구를 즐기고 싶은 분 누구나 OK.</div>
+        <div class="pricing-trial">한 달 안에 8회를 사용합니다. 주 2회 참여에 맞는 횟수입니다.</div>
       </div>
     </div>
     <div style="margin-top:24px;" class="reveal">
@@ -1939,7 +1945,7 @@ img, iframe, video {
     <div class="faq-list reveal" style="transition-delay:.1s;">
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">농구 경험이 전혀 없어도 참여 가능한가요? <span class="faq-icon" aria-hidden="true">+</span></button>
-        <div class="faq-a" role="region"><div class="faq-a-inner">네, 전혀 문제없습니다. 성인 입문반은 농구 경험이 전혀 없는 분도 편하게 시작할 수 있도록 기초부터 체계적으로 진행합니다. 코치가 기초 용어부터 차근차근 알려드립니다.</div></div>
+        <div class="faq-a" role="region"><div class="faq-a-inner">네, 전혀 문제없습니다. 기초 입문반은 농구 경험이 전혀 없는 분도 편하게 시작할 수 있도록 기초부터 체계적으로 진행합니다. 코치가 기초 용어부터 차근차근 알려드립니다.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">어떤 반에 들어가야 할지 모르겠어요. <span class="faq-icon" aria-hidden="true">+</span></button>
@@ -1947,7 +1953,7 @@ img, iframe, video {
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">체력이 많이 필요한가요? <span class="faq-icon" aria-hidden="true">+</span></button>
-        <div class="faq-a" role="region"><div class="faq-a-inner">입문반과 중급반은 무리한 체력 소모 없이 진행됩니다. 농구를 즐기면서 자연스럽게 체력도 향상됩니다. 게임반의 경우 운동량이 더 많으니 기본 체력이 있는 분께 권장합니다.</div></div>
+        <div class="faq-a" role="region"><div class="faq-a-inner">무리한 체력 소모 없이 진행됩니다. 농구를 즐기면서 자연스럽게 체력도 향상됩니다.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false">장비(농구공, 운동화 등)를 따로 준비해야 하나요? <span class="faq-icon" aria-hidden="true">+</span></button>
@@ -1977,11 +1983,11 @@ img, iframe, video {
           <p class="form-subtitle">코치가 확인 후 빠르게 연락드립니다. 부담 없이 문의하세요.</p>
           <form id="amForm" novalidate>
             <div class="form-group">
-              <label for="amName">성함 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="amName">성함 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="text" id="amName" name="name" placeholder="홍길동" required autocomplete="name">
             </div>
             <div class="form-group">
-              <label for="amPhone">연락처 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="amPhone">연락처 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="tel" id="amPhone" name="phone" placeholder="010-0000-0000" oninput="formatPhone(this)" required autocomplete="tel">
               <p class="phone-hint">카카오톡 또는 문자로 연락드립니다.</p>
             </div>
@@ -1990,9 +1996,9 @@ img, iframe, video {
               <div class="select-wrapper">
                 <select id="amClass" name="class">
                   <option value="">선택해주세요</option>
-                  <option value="beginner">성인 입문반</option>
-                  <option value="intermediate">성인 중급반</option>
-                  <option value="game">성인 게임반</option>
+                  <option value="basic">기초 입문반 (월)</option>
+                  <option value="applied">응용 스킬반 (수)</option>
+                  <option value="shooting">슈팅 집중반 (금)</option>
                   <option value="unknown">잘 모르겠어요 (상담 요청)</option>
                 </select>
               </div>
@@ -2012,7 +2018,13 @@ img, iframe, video {
             </div>
             <div class="agree-row" role="checkbox" aria-checked="false" aria-label="개인정보 수집 동의">
               <div class="agree-box"></div>
-              <span class="agree-text">개인정보 수집 및 이용에 동의합니다. 수집된 정보는 상담 목적으로만 사용됩니다.</span>
+              <span class="agree-text">[필수] 개인정보 수집 및 이용에 동의합니다.</span>
+            </div>
+            <div class="agree-detail">
+              <p><strong>수집 항목</strong> 성함, 연락처, 관심 클래스, 농구 경험</p>
+              <p><strong>이용 목적</strong> 상담과 수업 안내</p>
+              <p><strong>보유 기간</strong> 문의일부터 3개월, 이후 삭제</p>
+              <p>동의하지 않으실 수 있습니다. 이 경우 문의 양식은 이용하실 수 없으며, 아래 카카오톡으로 바로 문의하실 수 있습니다.</p>
             </div>
             <button type="button" class="btn-primary" id="amSubmitBtn" onclick="handleFormSubmit('amForm','amSubmitBtn','amFormContent','amFormSuccess')">체험 문의하기</button>
           </form>
@@ -2023,10 +2035,17 @@ img, iframe, video {
             카카오톡으로 바로 문의
           </a>
         </div>
-        <div class="form-success" id="amFormSuccess">
-          <div class="form-success-icon">🏀</div>
-          <h3>문의가 완료되었습니다!</h3>
-          <p>코치가 확인 후<br>빠르게 연락드리겠습니다.</p>
+        <div class="form-success" id="amFormSuccess" aria-live="polite">
+          <h3>카카오톡으로 보내면 접수됩니다</h3>
+          <p class="inquiry-status"></p>
+          <textarea class="inquiry-text" readonly aria-label="문의 내용"></textarea>
+          <div class="inquiry-actions">
+            <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener" class="btn-kakao">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.26 1.35 4.25 3.39 5.44l-.86 3.18a.25.25 0 0 0 .37.28L9.1 15.1c.29.03.59.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#000"/></svg>
+              카카오톡 열어서 보내기
+            </a>
+            <button type="button" class="btn-secondary" onclick="copyInquiry('amFormSuccess')">문의 내용 다시 복사</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2366,48 +2385,6 @@ function formatPhone(el) {
 })();
 
 /* ══════════════════════════════════════
-   FORM: SUBMISSION
-   TODO: Replace FORM_ENDPOINT with actual endpoint (Formspree/Kakao/Server)
-══════════════════════════════════════ */
-const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // TODO: 실제 엔드포인트로 교체
-
-async function handleFormSubmit(formId, btnId, contentId, successId) {
-  const form = document.getElementById(formId);
-  const btn = document.getElementById(btnId);
-  const agreeBox = form ? form.querySelector('.agree-box') : null;
-
-  if (agreeBox && !agreeBox.classList.contains('checked')) {
-    alert('개인정보 수집에 동의해주세요.');
-    return;
-  }
-
-  const nameEl = form.querySelector('[name="name"]');
-  const phoneEl = form.querySelector('[name="phone"]');
-
-  if (!nameEl || !nameEl.value.trim()) { alert('이름을 입력해주세요.'); return; }
-  if (!phoneEl || phoneEl.value.replace(/\D/g,'').length < 10) { alert('연락처를 정확히 입력해주세요.'); return; }
-
-  const payload = {};
-  new FormData(form).forEach((v, k) => { payload[k] = v; });
-  payload['접수시간'] = new Date().toLocaleString('ko-KR');
-
-  if (btn) { btn.textContent = '전송 중...'; btn.disabled = true; }
-
-  try {
-    // TODO: 실제 전송 로직 연결
-    // const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(payload) });
-    // Simulated success for placeholder:
-    await new Promise(r => setTimeout(r, 800));
-    const content = document.getElementById(contentId);
-    const success = document.getElementById(successId);
-    if (content) content.style.display = 'none';
-    if (success) success.classList.add('visible');
-  } catch(e) {
-    if (btn) { btn.textContent = '오류가 발생했습니다. 다시 시도해주세요.'; btn.disabled = false; }
-  }
-}
-
-/* ══════════════════════════════════════
    GLITCH PRICE EFFECT
 ══════════════════════════════════════ */
 (function initGlitch() {
@@ -2573,19 +2550,20 @@ document.addEventListener('DOMContentLoaded', function() {
       sub: '솔직하게 선택해주세요. 가장 잘 맞는 반을 추천드립니다.',
       answers: [
         { icon: '🏀', label: '처음입니다', desc: '드리블도 잘 안 돼요', score: { beginner: 3 } },
-        { icon: '🌱', label: '1년 미만', desc: '기초는 조금 있어요', score: { beginner: 2, intermediate: 1 } },
-        { icon: '📈', label: '1~3년', desc: '게임은 하지만 기술이 부족해요', score: { intermediate: 3 } },
-        { icon: '🔥', label: '3년 이상', desc: '어느 정도 하지만 더 잘하고 싶어요', score: { intermediate: 2, game: 2 } }
+        { icon: '🌱', label: '1년 미만', desc: '기초는 조금 있어요', score: { beginner: 2, applied: 1 } },
+        { icon: '📈', label: '1~3년', desc: '게임은 하지만 기술이 부족해요', score: { applied: 3 } },
+        { icon: '🔥', label: '3년 이상', desc: '어느 정도 하지만 더 잘하고 싶어요', score: { applied: 3 } }
       ]
     },
     {
       q: '지금 가장 원하는 게 뭔가요?',
       sub: '',
       answers: [
-        { icon: '🎯', label: '기초를 제대로 배우고 싶어요', desc: '', score: { beginner: 3 } },
-        { icon: '⚡', label: '실전 기술을 늘리고 싶어요', desc: '', score: { intermediate: 3 } },
-        { icon: '🏆', label: '일단 게임을 즐기고 싶어요', desc: '', score: { game: 3 } },
-        { icon: '💪', label: '전반적으로 실력을 올리고 싶어요', desc: '', score: { intermediate: 2, beginner: 1 } }
+        { icon: '🌱', label: '기초를 제대로 배우고 싶어요', desc: '', score: { beginner: 3 } },
+        { icon: '⚡', label: '실전 기술을 늘리고 싶어요', desc: '', score: { applied: 3 } },
+        { icon: '🏆', label: '일단 게임을 즐기고 싶어요', desc: '', score: { applied: 3 } },
+        { icon: '🎯', label: '슛을 더 잘 넣고 싶어요', desc: '', score: { shooting: 10 } },
+        { icon: '💪', label: '전반적으로 실력을 올리고 싶어요', desc: '', score: { applied: 2, beginner: 1 } }
       ]
     },
     {
@@ -2593,18 +2571,18 @@ document.addEventListener('DOMContentLoaded', function() {
       sub: '',
       answers: [
         { icon: '🤝', label: '편안하게 배우는 분위기', desc: '', score: { beginner: 3 } },
-        { icon: '📚', label: '체계적으로 배우는 수업', desc: '', score: { intermediate: 3 } },
-        { icon: '🎮', label: '그냥 같이 게임하는 환경', desc: '', score: { game: 3 } },
-        { icon: '🔄', label: '둘 다 좋아요', desc: '', score: { intermediate: 2, game: 1 } }
+        { icon: '📚', label: '체계적으로 배우는 수업', desc: '', score: { applied: 3 } },
+        { icon: '🎮', label: '그냥 같이 게임하는 환경', desc: '', score: { applied: 3 } },
+        { icon: '🔄', label: '둘 다 좋아요', desc: '', score: { applied: 2 } }
       ]
     },
     {
       q: '주에 몇 번 참여하고 싶으세요?',
       sub: '',
       answers: [
-        { icon: '1️⃣', label: '주 1회', desc: '가볍게 시작하고 싶어요', score: { beginner: 1, game: 2 } },
-        { icon: '2️⃣', label: '주 2회', desc: '꾸준히 하고 싶어요', score: { beginner: 1, intermediate: 2 } },
-        { icon: '🔥', label: '주 3회 이상', desc: '빠르게 실력을 올리고 싶어요', score: { intermediate: 3 } },
+        { icon: '1️⃣', label: '주 1회', desc: '가볍게 시작하고 싶어요', score: { beginner: 1 } },
+        { icon: '2️⃣', label: '주 2회', desc: '꾸준히 하고 싶어요', score: { beginner: 1, applied: 2 } },
+        { icon: '🔥', label: '주 3회 이상', desc: '빠르게 실력을 올리고 싶어요', score: { applied: 3 } },
         { icon: '🤷', label: '아직 모르겠어요', desc: '', score: { beginner: 2 } }
       ]
     }
@@ -2612,19 +2590,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var results = {
     beginner: {
-      badge: '입문반 추천',
-      title: '기초부터 차근차근, 입문반이 딱 맞아요',
+      badge: '기초 입문반 추천 · 월요일',
+      title: '기초부터 차근차근, 기초 입문반이 맞아요',
       desc: '농구의 기본기를 체계적으로 배우면서 실력을 쌓아가는 코스입니다. 처음이라도 걱정 없어요.'
     },
-    intermediate: {
-      badge: '중급반 추천',
-      title: '한 단계 업그레이드, 중급반이 맞아요',
+    applied: {
+      badge: '응용 스킬반 추천 · 수요일',
+      title: '한 단계 업그레이드, 응용 스킬반이 맞아요',
       desc: '기초는 있지만 실전에서 막히는 분들을 위한 클래스. 심화 기술로 게임이 달라집니다.'
     },
-    game: {
-      badge: '게임반 추천',
-      title: '바로 게임으로, 게임반이 딱이에요',
-      desc: '기술 훈련보다 실전 게임을 즐기고 싶은 분들에게 추천. 다양한 레벨과 함께합니다.'
+    shooting: {
+      badge: '슈팅 집중반 추천 · 금요일',
+      title: '슛에만 집중, 슈팅 집중반이 맞아요',
+      desc: '슈팅 폼 교정부터 거리별, 상황별 슈팅 반복까지 슈팅 한 가지에 집중하는 클래스입니다.'
     }
   };
 
@@ -2642,6 +2620,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<script src="/inquiry.js"></script>
 <script src="/nav.js"></script>
 </body>
 </html>

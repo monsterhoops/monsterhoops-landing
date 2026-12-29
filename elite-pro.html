@@ -45,7 +45,7 @@ body {
   --card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.55);
-  --subtle: rgba(255, 255, 255, 0.3);
+  --subtle: rgba(255, 255, 255, 0.52);
   --radius: 20px;
   --sheet-bg: rgba(42, 42, 40, 0.98);
 }
@@ -472,6 +472,11 @@ select option { background: #1a1a1a; color: #fff; }
 .agree-box.checked { background: #fff; border-color: #fff; }
 .agree-box.checked::after { content: "✓"; font-size: 12px; color: #000; font-weight: 800; }
 .agree-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.agree-row + .agree-detail { margin: -12px 0 24px 32px; }
+.agree-detail p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; }
+.agree-detail strong { color: rgba(255,255,255,.8); font-weight: 700; margin-right: 6px; }
+.inquiry-text { width: 100%; box-sizing: border-box; min-height: 150px; margin: 20px 0 16px; padding: 14px 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; color: #fff; font: inherit; font-size: 14px; line-height: 1.7; text-align: left; resize: none; }
+.inquiry-actions { display: flex; flex-direction: column; gap: 10px; }
 .form-success { display: none; text-align: center; padding: 40px 0; }
 .form-success.visible { display: block; }
 .form-success-icon { font-size: 48px; margin-bottom: 16px; }
@@ -759,7 +764,7 @@ html, body { background: #1e1e1c !important; }
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin-bottom: 10px;
 }
 .compare-before {
@@ -794,7 +799,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   flex-shrink: 0;
   width: 28px;
   padding-top: 3px;
@@ -884,7 +889,7 @@ html, body { background: #1e1e1c !important; }
 }
 .session-sub {
   font-size: 13px;
-  color: rgba(255,255,255,.45);
+  color: rgba(255,255,255,.52);
   margin-bottom: 20px;
   font-weight: 500;
 }
@@ -904,7 +909,7 @@ html, body { background: #1e1e1c !important; }
   content: '→';
   position: absolute;
   left: 0;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.52);
   font-size: 12px;
 }
 
@@ -917,7 +922,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .12em;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin: 0 0 10px;
 }
 .coach-sheet-title {
@@ -977,7 +982,7 @@ html, body { background: #1e1e1c !important; }
 .coach-avatar-q {
   font-size: 28px;
   font-weight: 900;
-  color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.52);
   line-height: 1;
   user-select: none;
 }
@@ -990,7 +995,7 @@ html, body { background: #1e1e1c !important; }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .1em;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   margin-bottom: 5px;
 }
 .coach-name {
@@ -1033,7 +1038,7 @@ html, body { background: #1e1e1c !important; }
 }
 .coach-detail-row:last-child { border-bottom: none; }
 .coach-detail-label {
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.52);
   font-weight: 500;
 }
 .coach-detail-value {
@@ -1235,7 +1240,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .1em;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.52);
   padding: 0 32px;
 }
 .rep-header-col--monster { display: flex; align-items: center; }
@@ -1282,7 +1287,7 @@ body {
   font-size: clamp(36px, 7vw, 56px);
   font-weight: 900;
   letter-spacing: -.04em;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   transition: color 300ms ease;
@@ -1293,11 +1298,11 @@ body {
 .rep-count--year { font-size: clamp(28px, 5.5vw, 44px); }
 .rep-period {
   font-size: 12px;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   font-weight: 600;
   margin-bottom: 8px;
 }
-.rep-col--monster .rep-period { color: rgba(255,255,255,.4); }
+.rep-col--monster .rep-period { color: rgba(255,255,255,.52); }
 .rep-divider {
   width: 24px;
   height: 1px;
@@ -1350,7 +1355,7 @@ body {
 }
 .app-feature-icon { font-size: 24px; }
 .app-feature-title { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
-.app-feature-desc { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.65; }
+.app-feature-desc { font-size: 13px; color: rgba(255,255,255,.52); line-height: 1.65; }
 
 @media (max-width: 640px) {
   .rep-compare { grid-template-columns: 1fr auto 1fr; }
@@ -1383,7 +1388,7 @@ body {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .08em;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   margin-right: 8px;
 }
 
@@ -1446,12 +1451,12 @@ body {
 }
 .price-session-meta {
   font-size: 12px;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   font-weight: 600;
 }
 .price-session-desc {
   font-size: 13px;
-  color: rgba(255,255,255,.45);
+  color: rgba(255,255,255,.52);
   line-height: 1.65;
   margin-bottom: 12px;
 }
@@ -1546,12 +1551,12 @@ body {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .12em;
-  color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.52);
   margin-bottom: 10px;
 }
 .reel-ph-label {
   font-size: 12px;
-  color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.52);
   line-height: 1.6;
 }
 
@@ -1561,7 +1566,7 @@ body {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
-  color: rgba(255,255,255,.25);
+  color: rgba(255,255,255,.52);
   margin-bottom: 4px;
 }
 .reel-case-title {
@@ -1572,7 +1577,7 @@ body {
 }
 .reel-case-desc {
   font-size: 12px;
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.52);
   line-height: 1.6;
 }
 
@@ -1691,10 +1696,10 @@ body {
 .price-cards-wrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 4px; }
 .price-amount-row { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
 .price-amount strong { color: #fff; font-size: 16px; }
-.price-amount-sub { font-size: 12px; color: rgba(255,255,255,.4); }
+.price-amount-sub { font-size: 12px; color: rgba(255,255,255,.52); }
 .price-assign-note {
   font-size: 11px;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,255,255,.52);
   line-height: 1.6;
   margin: 12px 0 0;
   padding-left: 12px;
@@ -1753,7 +1758,7 @@ img, iframe, video {
 
 </style>
   <script src="https://player.vimeo.com/api/player.js"></script>
-<style>.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
+<style>body{word-break:keep-all;overflow-wrap:break-word;}.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
 </head>
 <body>
 
@@ -1789,7 +1794,7 @@ img, iframe, video {
     </p>
     <div class="hero-ctas hero-el">
       <button class="btn-primary" style="max-width:200px;" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">트레이닝 문의</button>
-      <button class="btn-secondary" style="max-width:220px;" onclick="openSheet('coachSheet')">YOUR TEAM</button>
+      <!-- 코치 소개가 준비되면 이 버튼을 다시 켭니다: <button class="btn-secondary" style="max-width:220px;" onclick="openSheet('coachSheet')">YOUR TEAM</button> -->
     </div>
     <p class="hero-trust-line hero-el">개별 상담 후 맞춤 세션 구성 · 소수 정예 운영</p>
   </div>
@@ -2193,7 +2198,7 @@ img, iframe, video {
     <!-- APP 소개 -->
     <div class="reveal">
       <h2 class="section-title">우리는 코트 바깥에서도<br>선수들을 지원합니다</h2>
-      <p class="section-desc app-honest-desc">주 1회, 단 한 번의 세션으로는 어떤 코치도 당신을 바꿀 수 없습니다. 우리도 마찬가지입니다.<br>드라마틱한 성장은 결국 물리적인 반복 횟수에서 나옵니다. 그래서 우리는 코트 밖에서도 함께합니다.</p>
+      <p class="section-desc app-honest-desc">주 1회, 단 한 번의 세션으로는 어떤 코치도 당신을 바꿀 수 없습니다. 우리도 마찬가지입니다. <br>드라마틱한 성장은 결국 물리적인 반복 횟수에서 나옵니다. 그래서 우리는 코트 밖에서도 함께합니다.</p>
     <div class="app-rule-block reveal">
       <div class="app-rule-icon">⚠️</div>
       <div class="app-rule-text">
@@ -2357,11 +2362,11 @@ img, iframe, video {
           <p class="form-subtitle">코치가 직접 확인 후 맞춤 세션을 제안해드립니다.</p>
           <form id="proForm" novalidate>
             <div class="form-group">
-              <label for="proName">성함 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="proName">성함 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="text" id="proName" name="name" placeholder="홍길동" required autocomplete="name">
             </div>
             <div class="form-group">
-              <label for="proPhone">연락처 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="proPhone">연락처 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="tel" id="proPhone" name="phone" placeholder="010-0000-0000" oninput="formatPhone(this)" required autocomplete="tel">
             </div>
             <div class="form-group">
@@ -2395,7 +2400,14 @@ img, iframe, video {
             </div>
             <div class="agree-row" role="checkbox" aria-checked="false" aria-label="개인정보 수집 동의">
               <div class="agree-box"></div>
-              <span class="agree-text">개인정보 수집 및 이용에 동의합니다.</span>
+              <span class="agree-text">[필수] 개인정보 수집 및 이용에 동의합니다.</span>
+            </div>
+            <div class="agree-detail">
+              <p><strong>수집 항목</strong> 성함, 연락처, 현재 레벨 / 소속, 관심 세션 유형, 훈련 목표(선택)</p>
+              <p><strong>이용 목적</strong> 상담과 수업 안내</p>
+              <p><strong>보유 기간</strong> 문의일부터 3개월, 이후 삭제</p>
+              <p>동의하지 않으실 수 있습니다. 이 경우 문의 양식은 이용하실 수 없으며, 아래 카카오톡으로 바로 문의하실 수 있습니다.</p>
+              <p>만 14세 미만 학생은 보호자가 작성해 주세요.</p>
             </div>
             <button type="button" class="btn-primary" id="proSubmitBtn" onclick="handleFormSubmit('proForm','proSubmitBtn','proFormContent','proFormSuccess')">트레이닝 문의하기</button>
           </form>
@@ -2406,10 +2418,17 @@ img, iframe, video {
             카카오톡으로 바로 문의
           </a>
         </div>
-        <div class="form-success" id="proFormSuccess">
-          <div class="form-success-icon">🏆</div>
-          <h3>문의가 완료되었습니다!</h3>
-          <p>코치가 직접 확인 후<br>빠르게 연락드리겠습니다.</p>
+        <div class="form-success" id="proFormSuccess" aria-live="polite">
+          <h3>카카오톡으로 보내면 접수됩니다</h3>
+          <p class="inquiry-status"></p>
+          <textarea class="inquiry-text" readonly aria-label="문의 내용"></textarea>
+          <div class="inquiry-actions">
+            <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener" class="btn-kakao">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.26 1.35 4.25 3.39 5.44l-.86 3.18a.25.25 0 0 0 .37.28L9.1 15.1c.29.03.59.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#000"/></svg>
+              카카오톡 열어서 보내기
+            </a>
+            <button type="button" class="btn-secondary" onclick="copyInquiry('proFormSuccess')">문의 내용 다시 복사</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2759,48 +2778,6 @@ function formatPhone(el) {
 })();
 
 /* ══════════════════════════════════════
-   FORM: SUBMISSION
-   TODO: Replace FORM_ENDPOINT with actual endpoint (Formspree/Kakao/Server)
-══════════════════════════════════════ */
-const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // TODO: 실제 엔드포인트로 교체
-
-async function handleFormSubmit(formId, btnId, contentId, successId) {
-  const form = document.getElementById(formId);
-  const btn = document.getElementById(btnId);
-  const agreeBox = form ? form.querySelector('.agree-box') : null;
-
-  if (agreeBox && !agreeBox.classList.contains('checked')) {
-    alert('개인정보 수집에 동의해주세요.');
-    return;
-  }
-
-  const nameEl = form.querySelector('[name="name"]');
-  const phoneEl = form.querySelector('[name="phone"]');
-
-  if (!nameEl || !nameEl.value.trim()) { alert('이름을 입력해주세요.'); return; }
-  if (!phoneEl || phoneEl.value.replace(/\D/g,'').length < 10) { alert('연락처를 정확히 입력해주세요.'); return; }
-
-  const payload = {};
-  new FormData(form).forEach((v, k) => { payload[k] = v; });
-  payload['접수시간'] = new Date().toLocaleString('ko-KR');
-
-  if (btn) { btn.textContent = '전송 중...'; btn.disabled = true; }
-
-  try {
-    // TODO: 실제 전송 로직 연결
-    // const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(payload) });
-    // Simulated success for placeholder:
-    await new Promise(r => setTimeout(r, 800));
-    const content = document.getElementById(contentId);
-    const success = document.getElementById(successId);
-    if (content) content.style.display = 'none';
-    if (success) success.classList.add('visible');
-  } catch(e) {
-    if (btn) { btn.textContent = '오류가 발생했습니다. 다시 시도해주세요.'; btn.disabled = false; }
-  }
-}
-
-/* ══════════════════════════════════════
    GLITCH PRICE EFFECT
 ══════════════════════════════════════ */
 (function initGlitch() {
@@ -2926,6 +2903,10 @@ function selectTestAnswer(containerId, qIdx, aIdx, scoreJson) {
 <div class="sheet-overlay" id="coachSheet-overlay" onclick="closeSheet('coachSheet')"></div>
 <div class="bottom-sheet" id="coachSheet" role="dialog" aria-modal="true" aria-label="코칭 스태프">
   <div class="sheet-handle" onclick="closeSheet('coachSheet')"></div>
+  <div class="sheet-header">
+    <div class="sheet-title">코칭 스태프</div>
+    <button class="sheet-close" onclick="closeSheet('coachSheet')" aria-label="닫기">✕</button>
+  </div>
   <div class="sheet-body">
     <div class="sheet-body-inner">
       <div class="coach-sheet-header">
@@ -2948,43 +2929,6 @@ function selectTestAnswer(containerId, qIdx, aIdx, scoreJson) {
           <div class="coach-card-detail">
             <div class="coach-detail-row"><span class="coach-detail-label">직책</span><span class="coach-detail-value">Founder · Coach</span></div>
             <div class="coach-detail-row"><span class="coach-detail-label">전문 분야</span><span class="coach-detail-value">Player Development</span></div>
-            <div class="coach-detail-row"><span class="coach-detail-label">경력</span><span class="coach-detail-value">준비중</span></div>
-          </div>
-        </div>
-
-        <!-- UNKNOWN -->
-        <div class="coach-card" onclick="this.classList.toggle('open')">
-          <div class="coach-card-summary">
-            <div class="coach-avatar"><div class="coach-avatar-inner"><span class="coach-avatar-q">?</span></div></div>
-            <div class="coach-info">
-              <div class="coach-tag">COACH</div>
-              <div class="coach-name">UNKNOWN #1</div>
-              <div class="coach-philosophy">"Quality over quantity."</div>
-            </div>
-            <div class="coach-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          </div>
-          <div class="coach-card-detail">
-            <div class="coach-detail-row"><span class="coach-detail-label">직책</span><span class="coach-detail-value">Coach</span></div>
-            <div class="coach-detail-row"><span class="coach-detail-label">전문 분야</span><span class="coach-detail-value">Player Development</span></div>
-            <div class="coach-detail-row"><span class="coach-detail-label">경력</span><span class="coach-detail-value">준비중</span></div>
-          </div>
-        </div>
-
-        <!-- UNKNOWN 2 -->
-        <div class="coach-card" onclick="this.classList.toggle('open')">
-          <div class="coach-card-summary">
-            <div class="coach-avatar"><div class="coach-avatar-inner"><span class="coach-avatar-q">?</span></div></div>
-            <div class="coach-info">
-              <div class="coach-tag">MANAGER · MEDIA DIRECTOR</div>
-              <div class="coach-name">UNKNOWN #2</div>
-              <div class="coach-philosophy">"Nobody gonna remember you without branding."</div>
-            </div>
-            <div class="coach-chevron"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          </div>
-          <div class="coach-card-detail">
-            <div class="coach-detail-row"><span class="coach-detail-label">직책</span><span class="coach-detail-value">Manager · Media Director</span></div>
-            <div class="coach-detail-row"><span class="coach-detail-label">전문 분야</span><span class="coach-detail-value">Branding · Contents Creating</span></div>
-            <div class="coach-detail-row"><span class="coach-detail-label">경력</span><span class="coach-detail-value">준비중</span></div>
           </div>
         </div>
 
@@ -3140,7 +3084,7 @@ function selectTestAnswer(containerId, qIdx, aIdx, scoreJson) {
       </div>
 
       <div style="margin-top:28px;">
-        <p style="font-size:12px;color:rgba(255,255,255,.3);line-height:1.6;margin-bottom:20px;">* 정확한 가격은 선수 레벨, 세션 횟수, 구성에 따라 상담 후 안내드립니다.</p>
+        <p style="font-size:12px;color: rgba(255,255,255,.52);line-height:1.6;margin-bottom:20px;">* 정확한 가격은 선수 레벨, 세션 횟수, 구성에 따라 상담 후 안내드립니다.</p>
         <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener" class="btn-kakao" style="display:flex;justify-content:center;align-items:center;gap:8px;max-width:100%;">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.26 1.35 4.25 3.39 5.44l-.86 3.18a.25.25 0 0 0 .37.28L9.1 15.1c.29.03.59.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#3C1E1E"/></svg>
           부담없이 카톡 문의하기
@@ -3304,6 +3248,7 @@ function togglePlay(frameId, btnId) {
 }
 
 </script>
+<script src="/inquiry.js"></script>
 <script src="/nav.js"></script>
 </body>
 </html>

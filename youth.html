@@ -44,7 +44,7 @@ body {
   --card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.55);
-  --subtle: rgba(255, 255, 255, 0.3);
+  --subtle: rgba(255, 255, 255, 0.52);
   --radius: 20px;
   --sheet-bg: rgba(42, 42, 40, 0.98);
 }
@@ -903,6 +903,18 @@ html, body { margin: 0; padding: 0; width: 100%; }
   line-height: 1.45; color: #fff;
 }
 
+/* ── SECTION: 시간표 · 회비 ── */
+.yt-row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.yt-row:first-child { border-top: 1px solid var(--border); }
+.yt-day { width: 24px; flex-shrink: 0; font-size: 16px; font-weight: 800; color: #fff; line-height: 1.6; }
+.yt-classes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.yt-class, .yt-price { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.yt-name, .yt-price-label { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.85); line-height: 1.6; }
+.yt-time { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yt-prices { margin-top: 32px; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; gap: 14px; }
+.yt-price-val { font-size: 17px; font-weight: 800; color: #fff; white-space: nowrap; }
+.yt-note { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
 /* ── SECTION 3: SYSTEM TIMELINE ── */
 #system { background: var(--bg); }
 .timeline {
@@ -1416,7 +1428,7 @@ img, iframe, video {
 }
 
 </style>
-<style>.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
+<style>body{word-break:keep-all;overflow-wrap:break-word;}.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
 </head>
 <body>
 
@@ -1450,12 +1462,9 @@ img, iframe, video {
       </p>
     </div>
     <div class="hero-actions hero-el">
-      <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener"
-         class="btn-cta btn-cta-primary btn" aria-label="프로그램 안내 받기">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="margin-right:6px;flex-shrink:0" aria-hidden="true">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.26 1.35 4.25 3.39 5.44l-.86 3.18a.25.25 0 0 0 .37.28L9.1 15.1c.29.03.59.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#111"/>
-        </svg>
-        프로그램 안내 받기
+      <a href="#schedule" class="btn-cta btn-cta-primary btn"
+         onclick="event.preventDefault();document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">
+        시간표 · 회비 보기
       </a>
       <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener"
          class="btn-cta btn-cta-secondary btn" aria-label="카톡 문의">
@@ -1575,6 +1584,60 @@ img, iframe, video {
       <p class="safety-closing fade-up">
         부모가 안심할 수 있는 환경이<br>성장의 출발점입니다.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION: 시간표 · 회비 · 셔틀 ── -->
+<section class="section" id="schedule">
+  <div class="wrap">
+    <header class="section-head fade-up">
+      <div class="t-label">시간표 · 회비</div>
+      <h2 class="t-h2">수업 시간과 회비를<br>확인하세요</h2>
+    </header>
+    <div class="section-body">
+      <div class="yt-table" role="group" aria-label="유소년 정규반 시간표">
+        <div class="yt-row">
+          <div class="yt-day">월</div>
+          <div class="yt-classes">
+            <div class="yt-class"><span class="yt-name">초등 저학년</span><span class="yt-time">15:00–16:30</span></div>
+            <div class="yt-class"><span class="yt-name">초등 고학년</span><span class="yt-time">17:00–18:30</span></div>
+          </div>
+        </div>
+        <div class="yt-row">
+          <div class="yt-day">수</div>
+          <div class="yt-classes">
+            <div class="yt-class"><span class="yt-name">초등 고학년</span><span class="yt-time">17:00–18:30</span></div>
+          </div>
+        </div>
+        <div class="yt-row">
+          <div class="yt-day">목</div>
+          <div class="yt-classes">
+            <div class="yt-class"><span class="yt-name">초등 저학년</span><span class="yt-time">15:30–17:00</span></div>
+          </div>
+        </div>
+        <div class="yt-row">
+          <div class="yt-day">금</div>
+          <div class="yt-classes">
+            <div class="yt-class"><span class="yt-name">초등 오픈반</span><span class="yt-time">17:00–18:30</span></div>
+          </div>
+        </div>
+        <div class="yt-row">
+          <div class="yt-day">토</div>
+          <div class="yt-classes">
+            <div class="yt-class"><span class="yt-name">중등부</span><span class="yt-time">09:00–10:30</span></div>
+            <div class="yt-class"><span class="yt-name">초등 오픈반</span><span class="yt-time">11:00–12:30</span></div>
+            <div class="yt-class"><span class="yt-name">중등부</span><span class="yt-time">16:00–17:30</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="yt-note">모든 수업은 90분입니다. 화요일과 일요일은 정규반 수업이 없습니다.</p>
+      <div class="yt-prices">
+        <div class="yt-price"><span class="yt-price-label">주 1회</span><span class="yt-price-val">월 100,000원</span></div>
+        <div class="yt-price"><span class="yt-price-label">주 2회</span><span class="yt-price-val">월 180,000원</span></div>
+        <div class="yt-price"><span class="yt-price-label">셔틀버스</span><span class="yt-price-val">무료</span></div>
+      </div>
+      <p class="yt-note">셔틀 정류장과 시간은 상담할 때 안내드립니다.</p>
     </div>
   </div>
 </section>
