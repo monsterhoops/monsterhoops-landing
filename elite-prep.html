@@ -45,7 +45,7 @@ body {
   --card: rgba(255, 255, 255, 0.04);
   --border: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.55);
-  --subtle: rgba(255, 255, 255, 0.3);
+  --subtle: rgba(255, 255, 255, 0.52);
   --radius: 20px;
   --sheet-bg: rgba(42, 42, 40, 0.98);
 }
@@ -462,6 +462,11 @@ select option { background: #1a1a1a; color: #fff; }
 .agree-box.checked { background: #fff; border-color: #fff; }
 .agree-box.checked::after { content: "✓"; font-size: 12px; color: #000; font-weight: 800; }
 .agree-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.agree-row + .agree-detail { margin: -12px 0 24px 32px; }
+.agree-detail p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; }
+.agree-detail strong { color: rgba(255,255,255,.8); font-weight: 700; margin-right: 6px; }
+.inquiry-text { width: 100%; box-sizing: border-box; min-height: 150px; margin: 20px 0 16px; padding: 14px 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; color: #fff; font: inherit; font-size: 14px; line-height: 1.7; text-align: left; resize: none; }
+.inquiry-actions { display: flex; flex-direction: column; gap: 10px; }
 .form-success { display: none; text-align: center; padding: 40px 0; }
 .form-success.visible { display: block; }
 .form-success-icon { font-size: 48px; margin-bottom: 16px; }
@@ -768,7 +773,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 .crit-item:hover { background: rgba(255,255,255,.02); margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 12px; border-color: transparent; }
 .crit-num {
   font-size: 11px; font-weight: 700; letter-spacing: .12em;
-  color: rgba(255,255,255,.25); min-width: 28px; padding-top: 3px; flex-shrink: 0;
+  color: rgba(255,255,255,.52); min-width: 28px; padding-top: 3px; flex-shrink: 0;
 }
 .crit-body { flex: 1; }
 .crit-title {
@@ -777,7 +782,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 }
 .crit-desc { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.65; }
 .crit-arrow {
-  font-size: 16px; color: rgba(255,255,255,.2);
+  font-size: 16px; color: rgba(255,255,255,.52);
   flex-shrink: 0; padding-top: 2px;
   transition: color .25s, transform .25s;
 }
@@ -791,7 +796,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 }
 .week-tab {
   padding: 10px 20px; font-size: 14px; font-weight: 700;
-  color: rgba(255,255,255,.4); background: transparent; border: none;
+  color: rgba(255,255,255,.52); background: transparent; border: none;
   border-bottom: 2px solid transparent; margin-bottom: -1px;
   cursor: pointer; border-radius: 0;
   transition: color .2s, border-color .2s;
@@ -813,7 +818,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 }
 .week-label {
   font-size: 11px; font-weight: 700; letter-spacing: .12em;
-  color: rgba(255,255,255,.3); text-transform: uppercase; margin-bottom: 10px;
+  color: rgba(255,255,255,.52); text-transform: uppercase; margin-bottom: 10px;
 }
 .week-title {
   font-size: clamp(22px,4.5vw,32px); font-weight: 900;
@@ -856,7 +861,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 }
 .coach-avatar-wrap { font-size: 28px; flex-shrink: 0; }
 .coach-name { font-size: 14px; font-weight: 800; letter-spacing: .04em; margin-bottom: 3px; }
-.coach-title-text { font-size: 13px; color: rgba(255,255,255,.45); }
+.coach-title-text { font-size: 13px; color: rgba(255,255,255,.52); }
 
 /* STORY LIST */
 .story-list { margin-top: 40px; }
@@ -867,7 +872,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 .story-item:first-child { border-top: 1px solid rgba(255,255,255,.08); }
 .story-period {
   font-size: 11px; font-weight: 700; letter-spacing: .12em;
-  color: rgba(255,255,255,.3); text-transform: uppercase; margin-bottom: 8px;
+  color: rgba(255,255,255,.52); text-transform: uppercase; margin-bottom: 8px;
 }
 .story-change {
   font-size: clamp(18px,3.5vw,24px); font-weight: 900;
@@ -877,7 +882,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
   font-size: 15px; color: rgba(255,255,255,.7);
   line-height: 1.7; font-style: italic; margin-bottom: 12px;
 }
-.story-author { font-size: 13px; color: rgba(255,255,255,.35); font-weight: 600; }
+.story-author { font-size: 13px; color: rgba(255,255,255,.52); font-weight: 600; }
 
 
 /* OPS LIST — 운영 방식 */
@@ -890,7 +895,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 .ops-item:first-child { border-top: 1px solid rgba(255,255,255,.08); }
 .ops-num {
   font-size: 11px; font-weight: 700; letter-spacing: .12em;
-  color: rgba(255,255,255,.25); min-width: 28px; padding-top: 3px; flex-shrink: 0;
+  color: rgba(255,255,255,.52); min-width: 28px; padding-top: 3px; flex-shrink: 0;
 }
 .ops-title {
   font-size: clamp(16px, 3vw, 18px); font-weight: 800;
@@ -901,7 +906,7 @@ section { padding-top: 64px; padding-bottom: 64px; }
 
 .week-duration {
   font-size: 12px; font-weight: 600;
-  color: rgba(255,255,255,.35);
+  color: rgba(255,255,255,.52);
   background: rgba(255,255,255,.06);
   border: 1px solid rgba(255,255,255,.1);
   border-radius: 100px;
@@ -1234,7 +1239,7 @@ img, iframe, video {
 }
 
 </style>
-<style>.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
+<style>body{word-break:keep-all;overflow-wrap:break-word;}.site-nav{opacity:0!important;transition:opacity .2s ease!important;}</style>
 </head>
 <body>
 
@@ -1254,7 +1259,7 @@ img, iframe, video {
     <div class="sheet-tabs-inner">
       <button class="sheet-tab active" data-tab="ops" onclick="switchSheetTab('prepSheet','ops')">운영 방식</button>
       <button class="sheet-tab" data-tab="price" onclick="switchSheetTab('prepSheet','price')">가격</button>
-      <button class="sheet-tab" data-tab="sched" onclick="switchSheetTab('prepSheet','sched')">시간표</button>
+      <button class="sheet-tab" data-tab="sched" onclick="switchSheetTab('prepSheet','sched')">모집 안내</button>
     </div>
   </div>
   <div class="sheet-body">
@@ -1276,7 +1281,7 @@ img, iframe, video {
           </div>
         </div>
         <div class="sheet-trial-hint"><div class="sheet-hint-icon">💡</div><div>입단 테스트부터 시작합니다. 테스트 후 맞춤 로드맵을 제공합니다.</div></div>
-        <button class="sheet-cta-btn" onclick="closeSheet('prepSheet');document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">ELITE PREP 상담 신청하기 →</button>
+        <button class="sheet-cta-btn" onclick="closeSheetAndGoToForm('prepSheet')">ELITE PREP 상담 신청하기 →</button>
       </div>
 
       <!-- 가격 -->
@@ -1295,115 +1300,48 @@ img, iframe, video {
           </div>
         </div>
         <div class="sheet-trial-hint"><div class="sheet-hint-icon">💡</div><div>무리한 권유 없이 상담 후 결정하실 수 있습니다.</div></div>
-        <button class="sheet-cta-btn" onclick="closeSheet('prepSheet');document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">상담 신청하기 →</button>
+        <button class="sheet-cta-btn" onclick="closeSheetAndGoToForm('prepSheet')">상담 신청하기 →</button>
       </div>
 
       <!-- 시간표 -->
       <div class="sheet-panel" id="pp-sched">
-        <div class="sched-table-wrap">
-          <table class="sched-table">
-            <thead><tr><th>요일</th><th>시간</th><th>길이</th><th>내용</th></tr></thead>
-            <tbody>
-              <tr>
-                <td class="sched-time">월</td>
-                <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-                <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px">120분</td>
-                <td class="sched-cell" style="text-align:left;padding-left:10px">기본기 집중 훈련</td>
-              </tr>
-              <tr>
-                <td class="sched-time">화</td>
-                <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-                <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px">120분</td>
-                <td class="sched-cell" style="text-align:left;padding-left:10px">볼핸들링 집중 훈련</td>
-              </tr>
-              <tr>
-                <td class="sched-time" style="color:rgba(255,255,255,.2)">수</td>
-                <td class="sched-cell empty" colspan="3" style="text-align:left;padding-left:10px;color:rgba(255,255,255,.3);font-size:12px;font-weight:600;letter-spacing:.06em">Recovery Day</td>
-              </tr>
-              <tr>
-                <td class="sched-time">목</td>
-                <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-                <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px">120분</td>
-                <td class="sched-cell" style="text-align:left;padding-left:10px">기본기 집중 훈련</td>
-              </tr>
-              <tr>
-                <td class="sched-time">금</td>
-                <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-                <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px">120분</td>
-                <td class="sched-cell" style="text-align:left;padding-left:10px">슈팅 집중 훈련</td>
-              </tr>
-              <tr>
-                <td class="sched-time">토</td>
-                <td class="sched-cell prep" style="white-space:nowrap">10:30–12:00</td>
-                <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px">90분</td>
-                <td class="sched-cell" style="text-align:left;padding-left:10px">볼핸들링 & 스킬 훈련</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="sheet-price-card">
+          <div class="sheet-class-name">ELITE PREP 대표팀 모집 중</div>
+          <div class="sheet-duration">지금은 선수를 모집하고 있습니다</div>
+          <div class="sheet-divider"></div>
+          <div class="sheet-includes">
+            <div class="sheet-include-item"><div class="sheet-check">✓</div>요일과 시간은 반이 구성되면 안내드립니다</div>
+            <div class="sheet-include-item"><div class="sheet-check">✓</div>120분 수업, 주 최소 2회로 준비하고 있습니다</div>
+            <div class="sheet-include-item"><div class="sheet-check">✓</div>상담 후 입단 테스트를 진행합니다</div>
+          </div>
         </div>
-        <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,.35);line-height:1.7;">* 참여 요일은 상담 후 조정 가능합니다.</p>
-        <div class="sheet-trial-hint" style="margin-top:16px"><div class="sheet-hint-icon">🚌</div><div>동탄 지역 무료 셔틀 운행.</div></div>
+        <button class="sheet-cta-btn" onclick="closeSheetAndGoToForm('prepSheet')">상담 신청하기 →</button>
       </div>
 
     </div>
   </div>
 </div>
 
-<div class="bottom-sheet" id="schedSheet" role="dialog" aria-label="ELITE PREP 시간표" aria-modal="true">
+<div class="bottom-sheet" id="schedSheet" role="dialog" aria-label="ELITE PREP 모집 안내" aria-modal="true">
   <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-header">
-    <div class="sheet-title">ELITE PREP 시간표</div>
+    <div class="sheet-title">ELITE PREP 모집 안내</div>
     <button class="sheet-close" onclick="closeSheet('schedSheet')" aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body">
     <div class="sheet-body-inner">
 
-      <!-- 시간표 테이블 -->
-      <div class="sched-table-wrap">
-        <table class="sched-table">
-          <thead>
-            <tr><th>요일</th><th>시간</th><th>길이</th><th>내용</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="sched-time">월</td>
-              <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-              <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap">120분</td>
-              <td class="sched-cell" style="text-align:left;padding-left:10px">기본기 집중 훈련</td>
-            </tr>
-            <tr>
-              <td class="sched-time">화</td>
-              <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-              <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap">120분</td>
-              <td class="sched-cell" style="text-align:left;padding-left:10px">볼핸들링 집중 훈련</td>
-            </tr>
-            <tr>
-              <td class="sched-time" style="color:rgba(255,255,255,.2)">수</td>
-              <td class="sched-cell empty" colspan="3" style="text-align:left;padding-left:10px;color:rgba(255,255,255,.3);font-size:12px;font-weight:600;letter-spacing:.06em">Recovery Day</td>
-            </tr>
-            <tr>
-              <td class="sched-time">목</td>
-              <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-              <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap">120분</td>
-              <td class="sched-cell" style="text-align:left;padding-left:10px">기본기 집중 훈련</td>
-            </tr>
-            <tr>
-              <td class="sched-time">금</td>
-              <td class="sched-cell team-elite" style="white-space:nowrap">18:00–20:00</td>
-              <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap">120분</td>
-              <td class="sched-cell" style="text-align:left;padding-left:10px">슈팅 집중 훈련</td>
-            </tr>
-            <tr>
-              <td class="sched-time">토</td>
-              <td class="sched-cell prep" style="white-space:nowrap">10:30–12:00</td>
-              <td class="sched-cell" style="color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap">90분</td>
-              <td class="sched-cell" style="text-align:left;padding-left:10px">볼핸들링 & 스킬 훈련</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="sheet-price-card">
+        <div class="sheet-class-name">ELITE PREP 대표팀 모집 중</div>
+        <div class="sheet-duration">지금은 선수를 모집하고 있습니다</div>
+        <div class="sheet-divider"></div>
+        <div class="sheet-includes">
+          <div class="sheet-include-item"><div class="sheet-check">✓</div>요일과 시간은 반이 구성되면 안내드립니다</div>
+          <div class="sheet-include-item"><div class="sheet-check">✓</div>120분 수업, 주 최소 2회로 준비하고 있습니다</div>
+          <div class="sheet-include-item"><div class="sheet-check">✓</div>상담 후 입단 테스트를 진행합니다</div>
+        </div>
       </div>
-
-
+      <button class="sheet-cta-btn" onclick="closeSheetAndGoToForm('schedSheet')">상담 신청하기 →</button>
 
     </div>
   </div>
@@ -1427,7 +1365,7 @@ img, iframe, video {
     <div class="reveal" style="margin-bottom:40px;">
       <span class="badge">
         <span class="badge-dot" aria-hidden="true"></span>
-        ELITE PREP · 대표팀 · 선수준비반
+        ELITE PREP · 대표팀 · 모집 중
       </span>
     </div>
     <h1 class="hero-headline hero-el">
@@ -1593,46 +1531,47 @@ img, iframe, video {
 <section id="weekly">
   <div class="container">
     <div class="reveal">
-      <div class="section-label">주간 루틴</div>
-      <h2 class="section-title">ELITE PREP 선수의 일주일</h2>
+      <div class="section-label">훈련 주제</div>
+      <h2 class="section-title">ELITE PREP가<br>다루는 다섯 가지 훈련</h2>
+      <p class="section-desc">지금은 선수를 모집하고 있습니다. 요일과 시간은 반이 구성되면 안내드립니다.</p>
     </div>
     <div class="week-tabs" id="weekTabs">
-      <button class="week-tab active" data-day="0">월</button>
-      <button class="week-tab" data-day="1">화</button>
-      <button class="week-tab" data-day="2">목</button>
-      <button class="week-tab" data-day="3">금</button>
-      <button class="week-tab" data-day="4">토</button>
+      <button class="week-tab active" data-day="0">기본기</button>
+      <button class="week-tab" data-day="1">핸들링</button>
+      <button class="week-tab" data-day="2">점검</button>
+      <button class="week-tab" data-day="3">슈팅</button>
+      <button class="week-tab" data-day="4">스킬</button>
     </div>
     <div class="week-panels" id="weekPanels">
       <div class="week-panel active">
-        <div class="week-label">Monday · 18:00–20:00</div>
-        <div class="week-title">기본기 집중 훈련 <span class="week-duration">120분</span></div>
-        <div class="week-desc">한 주를 여는 세션. 슈팅 폼, 풋워크, 드리블 패턴 등 기초 동작을 무의식 수준까지 반복합니다. 정확하게 쌓은 기본기가 실전을 바꿉니다.</div>
+        <div class="week-label">FUNDAMENTALS</div>
+        <div class="week-title">기본기 집중 훈련</div>
+        <div class="week-desc">슈팅 폼, 풋워크, 드리블 패턴 등 기초 동작을 무의식 수준까지 반복합니다. 정확하게 쌓은 기본기가 실전을 바꿉니다.</div>
         <div class="week-tags"><span class="week-tag">슈팅 폼</span><span class="week-tag">풋워크</span><span class="week-tag">드리블 패턴</span></div>
       </div>
       <div class="week-panel">
-        <div class="week-label">Tuesday · 18:00–20:00</div>
-        <div class="week-title">볼핸들링 집중 훈련 <span class="week-duration">120분</span></div>
+        <div class="week-label">BALL HANDLING</div>
+        <div class="week-title">볼핸들링 집중 훈련</div>
         <div class="week-desc">볼을 몸의 일부처럼 다루는 훈련. 압박 상황에서도 흔들리지 않는 핸들링 능력을 체계적으로 만들어갑니다.</div>
         <div class="week-tags"><span class="week-tag">볼핸들링</span><span class="week-tag">압박 대응</span><span class="week-tag">반복 자동화</span></div>
       </div>
       <div class="week-panel">
-        <div class="week-label">Thursday · 18:00–20:00</div>
-        <div class="week-title">기본기 집중 훈련 <span class="week-duration">120분</span></div>
-        <div class="week-desc">주 중반 점검 세션. 월요일에 다진 기본기를 다시 한 번 반복하고, 개선이 필요한 동작에 집중합니다. 코치 피드백이 함께합니다.</div>
+        <div class="week-label">REVIEW</div>
+        <div class="week-title">기본기 점검 훈련</div>
+        <div class="week-desc">앞서 다진 기본기를 다시 한 번 반복하고, 개선이 필요한 동작에 집중합니다. 코치 피드백이 함께합니다.</div>
         <div class="week-tags"><span class="week-tag">기본기 점검</span><span class="week-tag">코치 피드백</span><span class="week-tag">동작 교정</span></div>
       </div>
       <div class="week-panel">
-        <div class="week-label">Friday · 18:00–20:00</div>
-        <div class="week-title">슈팅 집중 훈련 <span class="week-duration">120분</span></div>
-        <div class="week-desc">정확도와 거리, 압박 상황 슈팅까지. 다양한 각도와 상황에서 일관된 슈팅 폼을 구축합니다. 주간 마무리 피드백도 이어집니다.</div>
-        <div class="week-tags"><span class="week-tag">슈팅 정확도</span><span class="week-tag">압박 슈팅</span><span class="week-tag">주간 피드백</span></div>
+        <div class="week-label">SHOOTING</div>
+        <div class="week-title">슈팅 집중 훈련</div>
+        <div class="week-desc">정확도와 거리, 압박 상황 슈팅까지. 다양한 각도와 상황에서 일관된 슈팅 폼을 구축합니다.</div>
+        <div class="week-tags"><span class="week-tag">슈팅 정확도</span><span class="week-tag">압박 슈팅</span></div>
       </div>
       <div class="week-panel">
-        <div class="week-label">Saturday · 10:30–12:00</div>
-        <div class="week-title">볼핸들링 & 스킬 집중 훈련 <span class="week-duration">90분</span></div>
-        <div class="week-desc">한 주 동안 배운 기술을 실전 상황에 적용하는 날. 볼핸들링과 스킬 드릴을 집중적으로 반복하며 주간 성장을 완성합니다.</div>
-        <div class="week-tags"><span class="week-tag">스킬 드릴</span><span class="week-tag">실전 적용</span><span class="week-tag">주간 마무리</span></div>
+        <div class="week-label">SKILL</div>
+        <div class="week-title">볼핸들링 & 스킬 집중 훈련</div>
+        <div class="week-desc">배운 기술을 실전 상황에 적용하는 훈련. 볼핸들링과 스킬 드릴을 집중적으로 반복합니다.</div>
+        <div class="week-tags"><span class="week-tag">스킬 드릴</span><span class="week-tag">실전 적용</span></div>
       </div>
     </div>
   </div>
@@ -1821,7 +1760,7 @@ img, iframe, video {
       </div>
     </div>
     <div style="margin-top:32px;" class="reveal">
-      <button class="btn-secondary" onclick="openSheet('schedSheet')" style="max-width:280px;margin:0 auto;">전체 시간표 보기 →</button>
+      <button class="btn-secondary" onclick="openSheet('schedSheet')" style="max-width:280px;margin:0 auto;">모집 안내 보기 →</button>
     </div>
   </div>
 </section>
@@ -1877,11 +1816,11 @@ img, iframe, video {
 
           <form id="prepForm" novalidate>
             <div class="form-group">
-              <label for="prepName">성함 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="prepName">성함 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="text" id="prepName" name="name" placeholder="홍길동 (보호자 또는 선수)" required autocomplete="name">
             </div>
             <div class="form-group">
-              <label for="prepPhone">연락처 <span aria-hidden="true" style="color:rgba(255,255,255,.4);">*</span></label>
+              <label for="prepPhone">연락처 <span aria-hidden="true" style="color: rgba(255,255,255,.52);">*</span></label>
               <input type="tel" id="prepPhone" name="phone" placeholder="010-0000-0000" oninput="formatPhone(this)" required autocomplete="tel">
               <p class="phone-hint">상담 후 카카오톡 또는 문자로 연락드립니다.</p>
             </div>
@@ -1905,7 +1844,14 @@ img, iframe, video {
             </div>
             <div class="agree-row" role="checkbox" aria-checked="false" aria-label="개인정보 수집 동의">
               <div class="agree-box"></div>
-              <span class="agree-text">개인정보 수집 및 이용에 동의합니다. 수집된 정보는 상담 목적으로만 사용됩니다.</span>
+              <span class="agree-text">[필수] 개인정보 수집 및 이용에 동의합니다.</span>
+            </div>
+            <div class="agree-detail">
+              <p><strong>수집 항목</strong> 성함, 연락처, 학년, 목표 또는 진학 계획(선택)</p>
+              <p><strong>이용 목적</strong> 상담과 수업 안내</p>
+              <p><strong>보유 기간</strong> 문의일부터 3개월, 이후 삭제</p>
+              <p>동의하지 않으실 수 있습니다. 이 경우 문의 양식은 이용하실 수 없으며, 아래 카카오톡으로 바로 문의하실 수 있습니다.</p>
+              <p>만 14세 미만 학생은 보호자가 작성해 주세요.</p>
             </div>
             <button type="button" class="btn-primary" id="prepSubmitBtn" onclick="handleFormSubmit('prepForm','prepSubmitBtn','prepFormContent','prepFormSuccess')">ELITE PREP 상담 신청하기</button>
           </form>
@@ -1916,10 +1862,17 @@ img, iframe, video {
             카카오톡으로 바로 상담
           </a>
         </div>
-        <div class="form-success" id="prepFormSuccess">
-          <div class="form-success-icon">⚡</div>
-          <h3>상담 신청이 완료되었습니다!</h3>
-          <p>코치가 직접 확인 후<br>빠르게 연락드리겠습니다.</p>
+        <div class="form-success" id="prepFormSuccess" aria-live="polite">
+          <h3>카카오톡으로 보내면 접수됩니다</h3>
+          <p class="inquiry-status"></p>
+          <textarea class="inquiry-text" readonly aria-label="문의 내용"></textarea>
+          <div class="inquiry-actions">
+            <a href="http://pf.kakao.com/_iuTkxj/chat" target="_blank" rel="noopener" class="btn-kakao">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2C5.58 2 2 4.91 2 8.5c0 2.26 1.35 4.25 3.39 5.44l-.86 3.18a.25.25 0 0 0 .37.28L9.1 15.1c.29.03.59.04.9.04 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#000"/></svg>
+              카카오톡 열어서 보내기
+            </a>
+            <button type="button" class="btn-secondary" onclick="copyInquiry('prepFormSuccess')">문의 내용 다시 복사</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2027,6 +1980,12 @@ function closeSheet(id) {
   if (!anyOpen && b) b.classList.remove('visible');
   // 시트 닫기 애니메이션(450ms) 완료 후 스크롤 잠금 해제
   if (!anyOpen) setTimeout(unlockBodyScroll, 460);
+}
+
+/* 창이 닫히고 스크롤 잠금(460ms)이 풀린 뒤에 문의 양식으로 이동 */
+function closeSheetAndGoToForm(id) {
+  closeSheet(id);
+  setTimeout(() => document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' }), 500);
 }
 
 function closeAllSheets() {
@@ -2260,48 +2219,6 @@ function formatPhone(el) {
 })();
 
 /* ══════════════════════════════════════
-   FORM: SUBMISSION
-   TODO: Replace FORM_ENDPOINT with actual endpoint (Formspree/Kakao/Server)
-══════════════════════════════════════ */
-const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // TODO: 실제 엔드포인트로 교체
-
-async function handleFormSubmit(formId, btnId, contentId, successId) {
-  const form = document.getElementById(formId);
-  const btn = document.getElementById(btnId);
-  const agreeBox = form ? form.querySelector('.agree-box') : null;
-
-  if (agreeBox && !agreeBox.classList.contains('checked')) {
-    alert('개인정보 수집에 동의해주세요.');
-    return;
-  }
-
-  const nameEl = form.querySelector('[name="name"]');
-  const phoneEl = form.querySelector('[name="phone"]');
-
-  if (!nameEl || !nameEl.value.trim()) { alert('이름을 입력해주세요.'); return; }
-  if (!phoneEl || phoneEl.value.replace(/\D/g,'').length < 10) { alert('연락처를 정확히 입력해주세요.'); return; }
-
-  const payload = {};
-  new FormData(form).forEach((v, k) => { payload[k] = v; });
-  payload['접수시간'] = new Date().toLocaleString('ko-KR');
-
-  if (btn) { btn.textContent = '전송 중...'; btn.disabled = true; }
-
-  try {
-    // TODO: 실제 전송 로직 연결
-    // const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(payload) });
-    // Simulated success for placeholder:
-    await new Promise(r => setTimeout(r, 800));
-    const content = document.getElementById(contentId);
-    const success = document.getElementById(successId);
-    if (content) content.style.display = 'none';
-    if (success) success.classList.add('visible');
-  } catch(e) {
-    if (btn) { btn.textContent = '오류가 발생했습니다. 다시 시도해주세요.'; btn.disabled = false; }
-  }
-}
-
-/* ══════════════════════════════════════
    GLITCH PRICE EFFECT
 ══════════════════════════════════════ */
 (function initGlitch() {
@@ -2494,6 +2411,7 @@ function selectTestAnswer(containerId, qIdx, aIdx, scoreJson) {
 })();
 </script>
 
+<script src="/inquiry.js"></script>
 <script src="/nav.js"></script>
 </body>
 </html>
