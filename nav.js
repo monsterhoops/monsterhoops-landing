@@ -114,7 +114,7 @@
       font-size: 10px !important;
       font-weight: 800 !important;
       letter-spacing: .07em !important;
-      color: rgba(255,255,255,.45) !important;
+      color: rgba(255,255,255,.58) !important;
       transition: all 200ms !important;
       text-decoration: none !important;
       font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif !important;
