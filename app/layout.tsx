@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1, viewportFit: 'cover', interactiveWidget: 'resizes-content', colorScheme: 'light dark',
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#000000' }],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }, { media: '(prefers-color-scheme: dark)', color: '#0f1114' }],
 }
 const org = {
   '@context': 'https://schema.org', '@type': 'SportsActivityLocation', name: '몬스터훕스 아카데미', url: SITE.url,

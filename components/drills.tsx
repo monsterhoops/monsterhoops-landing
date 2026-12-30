@@ -63,7 +63,7 @@ export function Crossover({ still }: { still?: boolean }) {
   return (
     <div className="drill" ref={loop.box}><div className="stagebox">
       <svg viewBox="0 0 362 272" data-dark role="img" aria-label="공이 왼손에서 바닥을 지나 오른손으로 넘어가는 크로스오버 그림">
-        <rect width="362" height="272" fill="#111" /><rect y={FLOOR} width="362" height="50" fill="#1d1d1d" />
+        <rect width="362" height="272" style={{ fill: 'var(--stg)' }} /><rect y={FLOOR} width="362" height="50" style={{ fill: 'var(--stg2)' }} />
         <path d={`M20 142H342`} stroke="#fff" strokeOpacity=".35" strokeWidth="1.5" strokeDasharray="5 6" />
         <text x="20" y="134" fill="#fff" fillOpacity=".7" fontSize="13">무릎</text>
         <path className="way" d={`M${LX} ${h - 13}L${MX} ${FLOOR - 13}L${RX} ${h - 13}`} fill="none" stroke="#ffd600" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

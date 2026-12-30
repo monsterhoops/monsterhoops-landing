@@ -66,7 +66,7 @@ export async function openLayer(el: HTMLElement, href: string) {
   el.classList.add('moving')
   const body = el.querySelector('.body')
   if (body) animate(body, [{ opacity: 0 }, { opacity: 1 }], 260, 'ease-out')
-  await animate(el, [px(r, 20), full(screen)], OPEN)
+  await animate(el, [px(r, 24), full(screen)], OPEN)
   el.classList.remove('moving')
 }
 
@@ -99,7 +99,7 @@ export function closeLayer(el: HTMLElement, href: string) {
       ghost.classList.add('moving')
       const body = ghost.querySelector('.body')
       if (body) animate(body, [{ opacity: 1 }, { opacity: 0 }], 220, 'ease-out')
-      await animate(ghost, [full(screen), px(rect(card, screen), 20)], 400)
+      await animate(ghost, [full(screen), px(rect(card, screen), 24)], 400)
     } else {
       ghost.scrollTop = top
       await animate(ghost, [{ transform: 'none' }, { transform: 'translateX(100%)' }], 320)

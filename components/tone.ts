@@ -19,31 +19,35 @@ function read(img: HTMLImageElement): Lum {
   return out
 }
 
-function dark(x: number, y: number, screen: Element): boolean {
+/** 그 자리에 있는 그림의 밝기(0~255). 그림이 아니면 null이에요. */
+function light(x: number, y: number, screen: Element): number | null {
   const el = document.elementsFromPoint(x, y).find(e => screen.contains(e) && e.closest('.scr,.art') && !e.closest('.ghost'))
-  if (!el) return false
-  if (el.closest('[data-dark]')) return true
+  if (!el) return null
+  if (el.closest('[data-dark]')) return 20
   const box = el.closest('.card,.hero')
-  if (!box) return false
+  if (!box) return el.closest('.stagebox,.ban,.fig,.row img,.end img') ? 200 : null
   const cap = box.querySelector('.cap')!.getBoundingClientRect()
-  if (y > cap.top + 60) return true
+  if (y > cap.top + 60) return 40
   const img = box.querySelector<HTMLImageElement>('.pic')!, p = read(img)
-  if (!p) return false
+  if (!p) return 200
   const r = img.getBoundingClientRect()
   const u = Math.min(p.w - 1, Math.max(0, Math.floor(((x - r.left) / r.width) * p.w))), v = Math.min(p.h - 1, Math.max(0, Math.floor(((y - r.top) / r.height) * p.h)))
   const i = (v * p.w + u) * 4
-  return p.d[i] * .299 + p.d[i + 1] * .587 + p.d[i + 2] * .114 < 118
+  return p.d[i] * .299 + p.d[i + 1] * .587 + p.d[i + 2] * .114
 }
 
 export function tone(screen: HTMLElement) {
   if (typeof document.elementsFromPoint !== 'function') return
-  const b = screen.getBoundingClientRect()
-  const pick = (q: string) => {
+  const b = screen.getBoundingClientRect(), lit: string[] = []
+  const pick = (name: string, q: string) => {
     const r = screen.querySelector(q)?.getBoundingClientRect()
-    if (!r) return false
-    const y = Math.min(b.bottom - 2, r.top + r.height / 2)
-    return [.15, .5, .85].filter(k => dark(r.left + r.width * k, y, screen)).length >= 2
+    if (!r) return 'light'
+    const seen = [.2, .5, .8].flatMap(h => [.08, .29, .5, .71, .92].map(k => light(r.left + r.width * k, Math.min(b.bottom - 2, r.top + r.height * h), screen)))
+    if (seen.some(v => v !== null && v > 70)) lit.push(name)
+    const mid = seen.slice(5, 10)
+    return [mid[0], mid[2], mid[4]].filter(v => v !== null && v < 118).length >= 2 ? 'dark' : 'light'
   }
-  screen.dataset.top = pick('.top') ? 'dark' : 'light'
-  screen.dataset.dock = pick('.tabs') ? 'dark' : 'light'
+  screen.dataset.top = pick('top', '.top')
+  screen.dataset.dock = pick('dock', '.tabs')
+  screen.dataset.lit = lit.join(' ')
 }
