@@ -2,6 +2,7 @@
  * 유리 메뉴 아래에 어두운 사진이 지나가면 유리도 어둡게 바꿔요.
  * 애플 기기의 유리가 하는 일이에요. (color.md, Liquid Glass color)
  */
+import { isWide } from './wide'
 type Lum = { d: Uint8ClampedArray; w: number; h: number } | null
 const seen = new WeakMap<HTMLImageElement, Lum>()
 
@@ -27,7 +28,8 @@ function light(x: number, y: number, screen: Element): number | null {
   const box = el.closest('.card,.hero')
   if (!box) return el.closest('.stagebox,.ban,.fig,.row img,.end img') ? 200 : null
   const cap = box.querySelector('.cap')!.getBoundingClientRect()
-  if (y > cap.top + 60) return 40
+  /* 넓은 화면의 글 머리와 표지는 왼쪽이 글자 칸, 오른쪽이 사진이에요 */
+  if (isWide() && box.matches('.hero,.cover') ? x < cap.right - 90 : y > cap.top + 60) return 40
   const img = box.querySelector<HTMLImageElement>('.pic')!, p = read(img)
   if (!p) return 200
   const r = img.getBoundingClientRect()

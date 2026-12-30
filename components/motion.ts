@@ -1,6 +1,8 @@
 'use client'
 /** 카드가 글로 펼쳐지고 다시 접히는 움직임. */
 
+import { isWide } from './wide'
+
 /** 튕기지 않는 스프링. soon.work에서 잰 빠르기(약 0.35초)에 맞췄어요. */
 const curve = (() => {
   const o: string[] = []
@@ -45,6 +47,8 @@ const cardOf = (s: HTMLElement, href: string) => s.querySelector<HTMLElement>(`.
 /** 글에서 글로 넘어간 순서와 읽던 자리. 뒤로 가면 읽던 곳이 나와요. */
 let stack: string[] = [], back = false
 const tops: Record<string, number> = {}
+/** 글을 연 링크. 닫으면 키보드 자리가 여기로 돌아와요. */
+const opener: Record<string, HTMLElement> = {}
 
 export async function openLayer(el: HTMLElement, href: string) {
   back = stack[stack.length - 2] === href
@@ -53,10 +57,17 @@ export async function openLayer(el: HTMLElement, href: string) {
   const from = source; source = null
   const screen = el.closest<HTMLElement>('.screen')
   if (!ready || !screen) return
+  const at = document.activeElement
+  if (!back && at instanceof HTMLElement && at.closest('.scr')) opener[href] = at
   el.focus({ preventScroll: true })
   if (skip()) return
   if (calm()) return void animate(el, [{ opacity: 0 }, { opacity: 1 }], 200, 'ease')
   if (back) return
+  /* 넓은 화면은 크게 움직이면 어지러워서, 누른 자리에서 살짝 커지며 나타나요 */
+  if (isWide()) {
+    if (from) { const r = rect(from, screen); el.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px` }
+    return void animate(el, [{ opacity: 0, transform: 'scale(.965)' }, { opacity: 1, transform: 'none' }], 300)
+  }
   if (next || !(from?.isConnected && from.dataset.href === href)) {
     return void animate(el, [{ transform: 'translateX(100%)' }, { transform: 'none' }], OPEN)
   }
@@ -83,16 +94,21 @@ export function closeLayer(el: HTMLElement, href: string) {
   ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true
   queueMicrotask(async () => {
     (screen.querySelector('.under') ?? screen).append(ghost)
-    const card = cardOf(screen, href)
+    const card = cardOf(screen, href), link = opener[href]?.isConnected ? opener[href] : card
     const done = () => { ghost.remove(); if (card && !screen.querySelector(`.art:not(.ghost)[data-href="${href}"]`)) card.style.visibility = '' }
     if (screen.querySelector('.art:not(.ghost)')) {       // 글에서 다른 글로 넘어갈 때
       ghost.scrollTop = top
+      if (isWide()) return void setTimeout(done, back ? 0 : 300)
       if (!back) return void setTimeout(done, OPEN)
       ghost.style.zIndex = '5'
       await animate(ghost, calm() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'none' }, { transform: 'translateX(100%)' }], calm() ? 180 : 320)
       return done()
     }
-    if (calm()) { await animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 180, 'ease'); return done() }
+    if (calm() || isWide()) {
+      ghost.scrollTop = top
+      link?.focus?.({ preventScroll: true })
+      await animate(ghost, [{ opacity: 1 }, { opacity: 0 }], 180, 'ease'); return done()
+    }
     if (card && card.style.visibility === 'hidden' && inView(card, screen)) {
       ghost.scrollTop = 0
       ghost.style.setProperty('--w', screen.offsetWidth + 'px')
@@ -105,6 +121,6 @@ export function closeLayer(el: HTMLElement, href: string) {
       await animate(ghost, [{ transform: 'none' }, { transform: 'translateX(100%)' }], 320)
     }
     done()
-    card?.focus?.({ preventScroll: true })
+    link?.focus?.({ preventScroll: true })
   })
 }

@@ -14,7 +14,7 @@ export function Face({ item, klass, heading: H = 'h2', eager }: { item: Post | K
       <div className="cap">
         <small>{item.kicker}</small>
         <H><Lines t={item.title} /></H>
-        {!klass && <p>{item.summary}</p>}
+        <p className={klass ? 'w' : undefined}>{item.summary}</p>
       </div>
       {klass && (
         <div className="bar">

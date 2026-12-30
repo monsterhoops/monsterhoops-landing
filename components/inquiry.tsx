@@ -4,6 +4,7 @@ import { SITE } from '@/lib/site'
 import type { Klass } from '@/lib/types'
 import { Icon } from './icons'
 import { A } from './nav'
+import { isWide } from './wide'
 
 /**
  * 문의 내용은 홈페이지에 저장하거나 보내지 않아요.
@@ -53,7 +54,7 @@ export function Inquiry({ classes, first, sending, onReady }: { classes: Klass[]
     <div className="iq">
       <h3 className="t">카톡으로 보내면 접수돼요</h3>
       <div className="box">
-        <p role="status">{copied ? '문의 내용을 복사했어요. 채팅창에 붙여넣고 보내 주세요.' : '아래 내용을 길게 눌러 복사한 뒤, 채팅창에 붙여넣고 보내 주세요.'}</p>
+        <p role="status">{copied ? '문의 내용을 복사했어요. 채팅창에 붙여넣고 보내 주세요.' : isWide() ? '아래 내용을 골라 복사한 뒤, 채팅창에 붙여넣고 보내 주세요.' : '아래 내용을 길게 눌러 복사한 뒤, 채팅창에 붙여넣고 보내 주세요.'}</p>
         <textarea ref={out} readOnly value={text} rows={6} aria-label="문의 내용" />
       </div>
       <a className="yes" href={SITE.kakao} target="_blank" rel="noopener">카톡 열기</a>
@@ -78,7 +79,7 @@ export function Inquiry({ classes, first, sending, onReady }: { classes: Klass[]
         {forms.map(k => <button type="button" key={k.slug} aria-pressed={k.slug === pick} onClick={() => { setPick(k.slug); setErrs({}) }}>{k.short}</button>)}
       </div>
       <h3 className="t">{form.title}</h3>
-      <div className="list">
+      <div className="list fs">
         {input('성함', 'iq-name', '성함 (필수)', { autoComplete: 'name', placeholder: '홍길동', enterKeyHint: 'next', required: true })}
         {input('연락처', 'iq-tel', '연락처 (필수)', { type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '010-1234-5678', enterKeyHint: 'next', required: true, onBlur: () => { if (vals.연락처) setErrs(o => ({ ...o, 연락처: NEED.연락처(vals) })) } })}
         {form.fields.map((f, i) => f.options ? (
