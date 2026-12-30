@@ -6,7 +6,6 @@ image: spacing.jpg
 color: "#3d2410"
 class: amateur
 order: 2
-draft: true
 ---
 
 **공을 가진 선수는 한 명, 없는 선수는 네 명이에요.** 공을 가진 선수를 핸들러라고 불러요. 나머지 네 명이 서 있는 자리가 핸들러의 돌파 길을 정해요.

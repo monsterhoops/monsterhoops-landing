@@ -6,7 +6,6 @@ image: drill.jpg
 color: "#14130a"
 class: elite-pro
 order: 6
-draft: true
 ---
 
 **공이 손에서 손으로 넘어가는 시간을 줄이는 연습이에요.** 낮게 튀기면 공이 지나는 길이 짧아져요. 그만큼 마크맨이 손을 댈 시간도 줄어요.

@@ -7,7 +7,6 @@ color: "#6b4700"
 class: amateur
 cover: true
 order: 1
-draft: true
 ---
 
 **처음 던진 슛이 안 들어가는 건 자연스러운 일이에요.** 팔 힘이 모자라서가 아니라, 공을 보내는 순서가 아직 몸에 익지 않아서예요.

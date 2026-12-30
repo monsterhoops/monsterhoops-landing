@@ -2,11 +2,10 @@
 title: "첫 수업 날,\n무엇을 챙길까요"
 kicker: 부모 노트
 summary: 실내 운동화만 더하면 준비가 끝나요.
-image: shoes.jpg
-color: "#5a2a12"
+image: kit.jpg
+color: "#0b33b8"
 class: youth
 order: 3
-draft: true
 ---
 
 **편한 운동복, 물, 수건이면 돼요.** 여기에 실내에서만 신는 운동화를 더해 주세요. 농구공은 체육관에 있어요.

@@ -6,7 +6,6 @@ image: protect.jpg
 color: "#4a3119"
 class: elite-pro
 order: 4
-draft: true
 ---
 
 **공을 가지고 있을 때 이야기예요.** 순서는 하나예요. 공, 나, 마크맨. 마크맨은 나를 맡은 수비수예요. 공과 마크맨 사이에 늘 내 몸이 있어야 해요.

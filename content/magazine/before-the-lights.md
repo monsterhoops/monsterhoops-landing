@@ -6,7 +6,6 @@ image: gym.jpg
 color: "#17120e"
 class: elite-pro
 order: 5
-draft: true
 ---
 
 **아무도 없는 코트는 조금 낯설어요.** 공 튀는 소리도, 신발이 멈추는 소리도 없어요. 그런데 이때만 보이는 것들이 있어요.
