@@ -58,6 +58,7 @@ html{font-size:106.25%;-webkit-text-size-adjust:100%;text-size-adjust:100%;backg
 --call:max(13px,calc(16px + (1rem - 17px)*.97));
 --subh:max(12px,calc(15px + (1rem - 17px)*.94));
 --foot:max(12px,calc(13px + (1rem - 17px)*.86));
+--cap:max(11px,calc(12px + (1rem - 17px)*.84));
 --mini:max(11px,calc(11px + (1rem - 17px)*.8));
 --tap:clamp(44px,2.6rem,56px)}
 
@@ -172,8 +173,15 @@ a:hover em,.chips button:hover,.big:hover,.li:hover,.ln:hover{background-color:v
 .none h2{font-size:var(--t3);font-weight:600;line-height:1.25}
 .none p{font-size:var(--subh);line-height:1.4;color:var(--small);margin-top:6px}
 .sig{font-size:var(--foot);line-height:1.5;color:var(--small);text-align:center;margin-top:44px}
-.sig b{display:block;font-size:var(--t3);line-height:1.3;font-weight:800;letter-spacing:-.01em;color:var(--label);margin-bottom:8px}
-.sig a{display:inline-grid;place-items:center;min-height:44px;padding:0 12px;font-size:var(--subh);font-weight:700;color:var(--link)}
+.sig b{display:block;font-size:var(--t3);line-height:1.3;font-weight:800;letter-spacing:-.01em;color:var(--strong);margin-bottom:8px}
+.sig a{display:inline-grid;place-items:center;min-height:44px;padding:0 10px;font-size:var(--subh);font-weight:700;color:var(--link)}
+.sig .go2{margin:4px -10px 0}
+.biz{border-top:1px solid var(--sep);margin-top:12px;padding-top:16px;font-size:var(--cap);line-height:1.6}
+.biz div{display:inline-block;max-width:calc(100% - 14px);margin:0 7px}
+.biz dt,.biz dd{display:inline;overflow-wrap:anywhere}
+.biz dt{font-weight:600;margin-right:5px}
+.copy{font-size:var(--cap);margin-top:12px}
+.art .sig{margin:0;padding:40px var(--pad) calc(120px + env(safe-area-inset-bottom))}
 .lost{padding-top:30vh!important;text-align:center}
 .lost h1{font-size:var(--t1);font-weight:700;line-height:1.22;margin-bottom:6px}
 
@@ -198,6 +206,13 @@ a:hover em,.chips button:hover,.big:hover,.li:hover,.ln:hover{background-color:v
 .tx p,.tx li,.cap p,.box p{text-wrap:pretty}
 .tx strong{font-weight:700;color:var(--strong)}
 .tx a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.doc{padding-top:calc(62px + var(--top))}
+.doc h1{font-size:var(--large);line-height:1.2;font-weight:700;letter-spacing:-.022em}
+.doc .tx h2{font-size:var(--t3);line-height:1.25;font-weight:600;margin-top:34px}
+.doc .tx h2+*{margin-top:10px}
+.doc .tx ul{padding-left:1.2rem}
+.tx code{font:inherit;font-weight:600}
+.doc .sig{margin-top:44px;border-top:0;background:var(--bg2)}
 .tx .by{font-size:var(--foot);line-height:1.5;margin-bottom:20px;color:var(--small)}
 .tx>*+*{margin-top:22px}
 .tx .by+*{margin-top:0}
@@ -221,7 +236,7 @@ summary::after,.go::after{content:"";width:.5rem;height:.5rem;margin-right:3px;b
 summary::after{border-color:var(--tint)}
 details[open] summary::after{transform:rotate(135deg)}
 .faq details p{font-size:var(--call);line-height:1.5;padding-bottom:14px}
-.end{margin-top:38px;background:var(--bg2);text-align:center;padding:28px var(--pad) calc(120px + env(safe-area-inset-bottom));color:var(--small);font-size:var(--subh);line-height:1.4}
+.end{margin-top:38px;background:var(--bg2);text-align:center;padding:28px var(--pad) 32px;color:var(--small);font-size:var(--subh);line-height:1.4}
 .end img{width:88px;height:88px;border-radius:20px;margin:0 auto 10px}
 .end h2{font-size:var(--t2);line-height:1.27;font-weight:700;margin-bottom:2px}
 .big{display:grid;place-items:center;width:max-content;max-width:100%;margin:16px auto 0;min-height:50px;padding:8px 28px;border-radius:2rem;background-color:var(--fill3);color:var(--link);font-size:var(--body);font-weight:700}
@@ -259,6 +274,7 @@ details[open] summary::after{transform:rotate(135deg)}
 .who h3{font-size:var(--t3);line-height:1.25;font-weight:600}
 .who p{color:var(--small)}
 .gh{font-size:var(--foot);line-height:1.38;font-weight:600;color:var(--small);margin:24px 16px 8px}
+.pl{display:inline-flex;align-items:center;min-height:44px;font-size:var(--subh);font-weight:600;color:var(--link)}
 .gf{font-size:var(--foot);line-height:1.45;color:var(--small);margin:8px 16px 0}
 .li{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;text-align:left;position:relative}
 .li+.li::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--sep)}

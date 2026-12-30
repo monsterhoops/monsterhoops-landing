@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { SITE } from '@/lib/site'
 import type { Klass } from '@/lib/types'
 import { Icon } from './icons'
+import { A } from './nav'
 
 /**
  * 문의 내용은 홈페이지에 저장하거나 보내지 않아요.
@@ -12,6 +13,9 @@ import { Icon } from './icons'
 type Vals = Record<string, string>
 let draft: { pick?: string; vals: Vals; ok: boolean } = { vals: {}, ok: false }
 export const hasDraft = () => Object.values(draft.vals).some(Boolean)
+/** 처리방침을 보고 돌아오면 쓰던 양식을 바로 다시 보여 줘요. */
+let away = false
+export const cameBack = () => { const v = away; away = false; return v }
 export const clearDraft = () => { draft = { vals: {}, ok: false } }
 
 const digits = (s: string) => s.replace(/\D/g, '').length
@@ -91,7 +95,7 @@ export function Inquiry({ classes, first, sending, onReady }: { classes: Klass[]
       <div className="list" style={{ marginTop: 16 }}>
         <label className="li ck"><span><b>개인정보 수집과 이용에 동의 (필수)</b></span><input type="checkbox" role="switch" name="동의" checked={ok} onChange={e => { setOk(e.target.checked); setErrs(o => ({ ...o, 동의: '' })) }} aria-describedby={errs.동의 ? 'e-동의' : 'iq-why'} /></label>
       </div>
-      <div className="gf">{err('동의')}<p id="iq-why">상담 연락에만 써요. 이 홈페이지에는 저장하지 않아요.{form.minor && ' 만 14세 미만 학생은 보호자가 작성해 주세요.'}</p></div>
+      <div className="gf">{err('동의')}<p id="iq-why">상담 연락에만 써요. 이 홈페이지에는 저장하지 않아요.{form.minor && ' 만 14세 미만 학생은 보호자가 작성해 주세요.'}</p><A className="pl" href="/privacy" onClick={() => { away = true }}>개인정보처리방침 보기</A></div>
       <details className="pv"><summary>수집과 이용 안내 보기</summary>
         <p>수집 항목: 성함, 연락처, {form.fields.map(f => f.name + '(선택)').join(', ')}<br />이용 목적: 상담과 수업 안내<br />보유 기간: 문의일부터 3개월, 이후 삭제<br />동의하지 않으실 수 있어요. 이때는 양식 대신 카톡으로 바로 문의하실 수 있어요.</p>
       </details>

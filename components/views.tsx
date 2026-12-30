@@ -1,6 +1,6 @@
 import Markdown from 'react-markdown'
 import type { Content, Klass, Post } from '@/lib/types'
-import { SITE } from '@/lib/site'
+import { BIZ, SITE } from '@/lib/site'
 import { A } from './nav'
 import { img } from './paths'
 import { Card, Chips, Face, Row } from './card'
@@ -11,11 +11,14 @@ const Head = ({ title }: { title: string }) => <div className="hd"><h1>{title}</
 const Empty = ({ title }: { title: string }) => (
   <div className="none"><h2>{title}</h2><p>그동안 수업을 먼저 둘러보세요.</p><A className="big" href="/classes">수업 보기</A></div>
 )
+/** 모든 화면의 맨 아래. 사업자 정보는 lib/site.ts에서 고쳐요. */
 const Foot = () => (
   <footer className="sig">
     <b>{SITE.slogan}</b>
-    <p>몬스터훕스 아카데미<br />{SITE.address}</p>
-    <p><a href={SITE.kakao} target="_blank" rel="noopener">카카오톡</a><a href={SITE.instagram} target="_blank" rel="noopener">인스타그램</a><a href={SITE.map} target="_blank" rel="noopener">지도</a></p>
+    <p>오시는 길<br />{SITE.address}</p>
+    <p className="go2"><a href={SITE.kakao} target="_blank" rel="noopener">카톡 문의</a><a href={SITE.instagram} target="_blank" rel="noopener">인스타그램</a><a href={SITE.map} target="_blank" rel="noopener">지도</a><A href="/privacy">개인정보처리방침</A></p>
+    <dl className="biz">{Object.entries(BIZ).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <p className="copy">© {SITE.year} 몬스터훕스</p>
   </footer>
 )
 
@@ -112,7 +115,17 @@ export function Article({ item, classes }: { item: Post | Klass; classes: Klass[
             {post ? <A className="big" href={k.href}>수업 보기</A> : <AskButton className="big ye">문의하기</AskButton>}
           </div>
         )}
+        <Foot />
       </div>
     </>
+  )
+}
+
+export function Privacy({ text }: { text: string }) {
+  return (
+    <div className="body doc">
+      <div className="tx"><h1>개인정보처리방침</h1><Markdown>{text}</Markdown></div>
+      <Foot />
+    </div>
   )
 }

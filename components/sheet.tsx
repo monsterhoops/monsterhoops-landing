@@ -4,7 +4,7 @@ import { SITE } from '@/lib/site'
 import type { Klass } from '@/lib/types'
 import { A } from './nav'
 import { Icon } from './icons'
-import { clearDraft, hasDraft, Inquiry } from './inquiry'
+import { cameBack, clearDraft, hasDraft, Inquiry } from './inquiry'
 import { Logo } from './card'
 import { animate, calm, spring } from './motion'
 
@@ -21,7 +21,7 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
 
   useEffect(() => {
     const d = dim.current, b = box.current
-    if (open) { was.current = document.activeElement as HTMLElement; setOn(true); setStep('home'); onModal(true); return }
+    if (open) { was.current = document.activeElement as HTMLElement; setOn(true); setStep(cameBack() ? 'form' : 'home'); onModal(true); return }
     setSure(false); onModal(false)
     if (!d || !b) return
     let live = true

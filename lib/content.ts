@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { BIZ } from './site'
 import type { Content, Klass, Post } from './types'
 
 /**
@@ -31,4 +32,7 @@ export function getContent(): Content {
     classes: read<Klass>('classes').sort((a, b) => a.order - b.order),
   }
 }
+/** 개인정보처리방침. {{전화}}처럼 적은 곳은 사업자 정보로 채워요. */
+export const getPrivacy = () => matter(fs.readFileSync(path.join(process.cwd(), 'content/privacy.md'), 'utf8')).content
+  .replace(/\{\{(.+?)\}\}/g, (_, k: keyof typeof BIZ) => BIZ[k] ?? '')
 export const oneLine = (t: string) => t.replace(/\n/g, ' ')

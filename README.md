@@ -14,8 +14,11 @@ Next.js(App Router)로 만들어요. 모든 페이지를 미리 만들어 두어
 ## 시간표와 회비
 `content/classes/*.md` 맨 위의 tables를 고쳐요. 주소, 카톡, 인스타그램은 `lib/site.ts`에 있어요.
 
+## 사업자 정보와 개인정보처리방침
+사업자 정보는 `lib/site.ts`의 BIZ, 처리방침 글은 `content/privacy.md`에서 고쳐요. `{{전화}}`처럼 적은 곳은 사업자 정보로 채워져요.
+
 ## 주소
-- 새 주소: `/`, `/classes`, `/training`, `/magazine/글`, `/classes/youth|amateur|elite-pro|elite-prep`
+- 새 주소: `/`, `/classes`, `/training`, `/magazine/글`, `/classes/youth|amateur|elite-pro|elite-prep`, `/privacy`
 - 옛 주소: `youth.html` 같은 네 개와 `index.html`은 새 주소로 넘어가요(임시 이동 307).
 - 그대로 두는 페이지: `/academy`, `/openday.html`, `/openclaw` (public 폴더)
 - 전 홈페이지 파일은 `old-site`에 있고, 웹에는 나오지 않아요.

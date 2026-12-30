@@ -30,7 +30,7 @@ export function Shell({ classes, children }: { classes: Klass[]; children: React
     const s = screen.current
     if (!s) return
     const v = s.querySelector<HTMLElement>('.art:not(.ghost)') ?? s.querySelector<HTMLElement>('.scr')
-    const y = v?.scrollTop ?? 0, big = v?.classList.contains('art') ? s.offsetWidth * .9 : 6
+    const y = v?.scrollTop ?? 0, big = v?.querySelector('.hero') ? s.offsetWidth * .9 : 6
     s.classList.toggle('deep', y > big)
     s.classList.toggle('past', y > 52 && !v?.classList.contains('art'))
     tone(s)
