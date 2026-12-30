@@ -7,6 +7,7 @@ import { Icon } from './icons'
 import { cameBack, clearDraft, hasDraft, Inquiry } from './inquiry'
 import { Logo } from './card'
 import { animate, calm, spring } from './motion'
+import { isWide, useWide } from './wide'
 
 type Step = 'home' | 'form' | 'send'
 const TITLE: Record<Step, string> = { home: '소개와 문의', form: '수업 문의', send: '카톡으로 보내기' }
@@ -16,28 +17,36 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
   const [on, setOn] = useState(false)
   const [step, setStep] = useState<Step>('home')
   const [sure, setSure] = useState(false)
+  /* 넓은 화면은 연락처와 문의 양식을 한 창에 나란히 둬요. 단계가 하나 줄어요. */
+  const wide = useWide()
+  useEffect(() => { if (wide) setStep(s => s === 'home' ? 'form' : s) }, [wide, step])
   const dim = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null)
   const was = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     const d = dim.current, b = box.current
-    if (open) { was.current = document.activeElement as HTMLElement; setOn(true); setStep(cameBack() ? 'form' : 'home'); onModal(true); return }
+    if (open) { was.current = document.activeElement as HTMLElement; setOn(true); setStep(cameBack() || wide ? 'form' : 'home'); onModal(true); return }
     setSure(false); onModal(false)
     if (!d || !b) return
     let live = true
     const t = calm() ? 1 : 300
-    Promise.all([animate(d, [{ opacity: 1 }, { opacity: 0 }], t, 'ease'), animate(b, [{ transform: b.style.transform || 'none' }, { transform: 'translateY(100%)' }], t, 'cubic-bezier(.4,0,.8,.6)')])
+    Promise.all([animate(d, [{ opacity: 1 }, { opacity: 0 }], t, 'ease'), animate(b, wide ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: b.style.transform || 'none' }, { transform: 'translateY(100%)' }], wide ? Math.min(t, 180) : t, 'cubic-bezier(.4,0,.8,.6)')])
       .then(() => { if (live) { setOn(false); was.current?.focus?.({ preventScroll: true }) } })
     return () => { live = false }
-  }, [open, onModal])
+  }, [open, onModal]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!on || !dim.current || !box.current) return
     const soft = calm()
     animate(dim.current, [{ opacity: 0 }, { opacity: 1 }], soft ? 200 : 460, 'ease')
-    animate(box.current, soft ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(100%)' }, { transform: 'none' }], soft ? 200 : 460, soft ? 'ease' : spring())
-  }, [on])
+    animate(box.current, soft ? [{ opacity: 0 }, { opacity: 1 }] : wide ? [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }] : [{ transform: 'translateY(100%)' }, { transform: 'none' }], soft ? 200 : wide ? 280 : 460, soft ? 'ease' : spring())
+  }, [on]) // eslint-disable-line react-hooks/exhaustive-deps
   /* 단계가 바뀌면 제목부터 읽어 줘요 */
-  useEffect(() => { if (on) { box.current?.scrollTo?.(0, 0); head.current?.focus({ preventScroll: true }) } }, [on, step])
+  useEffect(() => { if (on) { 
+    box.current?.scrollTo?.(0, 0)
+    /* 마우스와 키보드를 쓰는 넓은 화면은 바로 적을 수 있게 첫 칸으로 가요 */
+    const first = wide && step === 'form' && matchMedia('(pointer: fine)').matches ? box.current?.querySelector<HTMLElement>('input[name=성함]') : null
+    ;(first ?? head.current)?.focus({ preventScroll: true })
+  } }, [on, step, wide])
 
   const leave = useCallback(() => { if (step === 'form' && hasDraft()) setSure(true); else close() }, [step, close])
   useEffect(() => {
@@ -50,7 +59,7 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
   /* 맨 위에서 아래로 밀면 손가락을 따라 내려가고, 놓으면 닫히거나 돌아가요 */
   useEffect(() => {
     const b = box.current
-    if (!on || !b) return
+    if (!on || !b || wide) return
     let y0 = -1, dy = 0, at = 0, v = 0, bar = false
     const start = (y: number, t: EventTarget | null) => { bar = !!(t as Element)?.closest?.('.shh'); y0 = b.scrollTop <= 0 || bar ? y : -1; dy = 0; at = performance.now() }
     const move = (y: number) => {
@@ -84,7 +93,7 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
     b.addEventListener('touchstart', ts, { passive: true }); b.addEventListener('touchmove', tm, { passive: false })
     b.addEventListener('touchend', end); b.addEventListener('touchcancel', end); b.addEventListener('mousedown', md)
     return () => { b.removeEventListener('touchstart', ts); b.removeEventListener('touchmove', tm); b.removeEventListener('touchend', end); b.removeEventListener('touchcancel', end); b.removeEventListener('mousedown', md) }
-  }, [on, close])
+  }, [on, close, wide])
 
   if (!on) return null
   const X = <button type="button" className="rb" onClick={leave} aria-label="닫기">{Icon.x}</button>
@@ -93,9 +102,9 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
       <div className="dim" ref={dim} onClick={leave} />
       <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="sheet-t" data-step={step} inert={sure}>
         <div className="shh">
-          {step === 'home' ? X : <button type="button" className="rb" onClick={() => setStep(step === 'send' ? 'form' : 'home')} aria-label="뒤로">{Icon.back}</button>}
+          {step === 'home' || (wide && step === 'form') ? X : <button type="button" className="rb" onClick={() => setStep(step === 'send' ? 'form' : 'home')} aria-label="뒤로">{Icon.back}</button>}
           <h2 id="sheet-t" ref={head} tabIndex={-1} style={{ outline: 0 }}>{TITLE[step]}</h2>
-          {step === 'home' ? <span /> : X}
+          {step === 'home' || (wide && step === 'form') ? <span /> : X}
         </div>
         {step === 'home' ? (
           <>
@@ -110,7 +119,20 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
               <a className="li go" href={SITE.instagram} target="_blank" rel="noopener"><span><b>인스타그램 보기</b></span></a>
             </div>
           </>
-        ) : <Inquiry classes={classes} first={here} sending={step === 'send'} onReady={() => setStep('send')} />}
+        ) : (
+          <div className="two">
+            {wide && <div className="info">
+              <div className="who"><Logo size={56} /><div><h3>몬스터훕스</h3><p>동탄 농구 아카데미</p></div></div>
+              <p>카톡으로 바로 물어보셔도 되고, 옆에 적어서 보내셔도 돼요.</p>
+              <div className="list">
+                <a className="li go" href={SITE.kakao} target="_blank" rel="noopener"><span><b>카톡으로 바로 문의하기</b></span></a>
+                <a className="li go" href={SITE.map} target="_blank" rel="noopener"><span><b>카카오맵에서 보기</b><small>{SITE.address}</small></span></a>
+                <a className="li go" href={SITE.instagram} target="_blank" rel="noopener"><span><b>인스타그램 보기</b></span></a>
+              </div>
+            </div>}
+            <Inquiry classes={classes} first={here} sending={step === 'send'} onReady={() => setStep('send')} />
+          </div>
+        )}
       </div>
       {sure && (
         <>
@@ -125,7 +147,7 @@ export function Sheet({ open, close, onModal, classes, here }: { open: boolean; 
 function Ask({ onErase, onKeep, onStay }: { onErase: () => void; onKeep: () => void; onStay: () => void }) {
   const box = useRef<HTMLDivElement>(null), last = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (box.current) animate(box.current, calm() ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(120%)' }, { transform: 'none' }], calm() ? 160 : 320)
+    if (box.current) animate(box.current, calm() || isWide() ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(120%)' }, { transform: 'none' }], calm() ? 160 : 320)
     last.current?.focus({ preventScroll: true })
   }, [])
   return (

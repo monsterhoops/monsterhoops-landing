@@ -14,6 +14,4 @@ export const Icon = {
   clear: <svg viewBox="0 0 18 18" aria-hidden><circle cx="9" cy="9" r="8" fill="currentColor" /><path d="M6.200 6.200L11.800 11.800M11.800 6.200L6.200 11.800" {...L} stroke="var(--gbg2)" strokeWidth="1.700" /></svg>,
   updown: <svg viewBox="0 0 12 18" aria-hidden className="ud"><path d="M2.500 7L6 3.500L9.500 7M2.500 11L6 14.500L9.500 11" {...L} strokeWidth="1.800" /></svg>,
   warn: <svg viewBox="0 0 18 18" aria-hidden><circle cx="9" cy="9" r="8" fill="currentColor" /><path d="M9 4.800V9.800M9 13V13.100" {...L} stroke="#fff" strokeWidth="2" /></svg>,
-  /* PC에서 보이는 틀 위쪽 표시. 흔한 모양을 선으로 직접 그렸어요 */
-  status: <svg viewBox="0 0 80 13" aria-hidden><path d="M2 11.500V9M7 11.500V7M12 11.500V4.500M17 11.500V2" {...L} strokeWidth="2.600" /><path d="M28.500 5.200Q34.500 .2 40.500 5.200M31.300 8.300Q34.500 5.600 37.700 8.300" {...L} strokeWidth="1.900" /><circle cx="34.500" cy="11" r="1.500" fill="currentColor" /><rect x="52" y="1.500" width="24" height="10" rx="3" {...L} strokeWidth="1.600" /><rect x="54.500" y="4" width="15" height="5" rx="1.200" fill="currentColor" /></svg>,
 }
