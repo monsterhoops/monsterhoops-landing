@@ -8,7 +8,8 @@ const J = (n: string) => `${P}/${n}.json`, F = (n: string) => `${P}/${n}`
 const blob: Db = {
   async read<T>(n: string) {
     const r = await get(J(n), { access: 'private', useCache: false })
-    return r?.stream ? { v: JSON.parse(await new Response(r.stream).text()) as T, etag: r.blob.etag } : null
+    /* 1KB가 넘으면 압축해서 보내느라 etag 앞에 W/가 붙어요. 그대로 쓰면 '그 사이 바뀜'으로 거절돼서 떼어 내요 */
+    return r?.stream ? { v: JSON.parse(await new Response(r.stream).text()) as T, etag: r.blob.etag.replace(/^W\//, '') } : null
   },
   async write(n, v, etag) {
     try {
