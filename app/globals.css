@@ -327,7 +327,7 @@ details[open] summary::after{transform:rotate(135deg)}
 /* ───────── 넓은 화면(PC, 아이패드). 창 크기로만 정해요. 조건은 components/wide.ts와 같아요 ───────── */
 @media(min-width:760px) and (min-height:500px){
 .w{display:block}.n{display:none!important}
-.screen{--pad:max(32px,calc(50% - 560px));--bar:72px;container-type:inline-size}
+.screen{--pad:max(32px,calc(50cqw - 560px));--bar:72px;container-type:inline-size}
 .scr{padding-top:calc(var(--bar) + 20px);padding-bottom:56px}
 .scr:focus,.scr:focus-visible{outline:0}
 

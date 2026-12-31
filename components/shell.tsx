@@ -15,8 +15,12 @@ import { Logo } from './card'
 const isTab = (p: string) => TABS.some(t => t.path === p)
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+type Props = { classes: Klass[]; children: React.ReactNode }
+/** 관리자 화면(/admin)만 홈페이지의 틀 없이 나와요. */
+export function Shell(p: Props) { return /^\/admin(\/|$)/.test(useNav().path) ? <>{p.children}</> : <Site {...p} /> }
+
 /** 위쪽 막대, 메뉴(좁으면 아래, 넓으면 위), 문의 창. 모든 주소가 이 안에 들어가요. */
-export function Shell({ classes, children }: { classes: Klass[]; children: React.ReactNode }) {
+function Site({ classes, children }: Props) {
   const nav = useNav()
   const { path } = nav
   const art = isArticle(path), wide = useWide()

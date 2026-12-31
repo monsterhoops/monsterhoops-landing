@@ -1,17 +1,22 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
-import { getContent } from './content'
+import { PHOTO } from './admin/posts'
+import { store } from './admin/store'
+import { getClasses, getPosts } from './content'
 import { SITE } from './site'
 
 const font = () => readFile(path.join(process.cwd(), 'assets', 'Pretendard-Bold.ttf'))
 const logo = async () => `data:image/png;base64,${(await readFile(path.join(process.cwd(), 'public', 'icons', 'icon-192.png'))).toString('base64')}`
-const photo = async (n: string) => `data:image/jpeg;base64,${(await readFile(path.join(process.cwd(), 'public', 'img', n))).toString('base64')}`
+const photo = async (n: string) => {
+  const b = PHOTO.test(n) ? await (await store())?.file('photo/' + n) : await readFile(path.join(process.cwd(), 'public', 'img', n))
+  if (!b) throw new Error('photo')
+  return `data:image/jpeg;base64,${Buffer.from(b).toString('base64')}`
+}
 
 /** 카톡으로 보낼 때 나오는 그림. 글마다 저절로 만들어져요. */
 export async function shareImage(kind?: 'magazine' | 'classes', slug?: string) {
-  const c = getContent()
-  const item = kind && (kind === 'magazine' ? c.posts : c.classes).find(i => i.slug === slug)
+  const item = kind && (kind === 'magazine' ? await getPosts() : getClasses()).find(i => i.slug === slug)
   const title = item ? item.title : '농구를 배우고, 읽고,\n함께하는 곳'
   const bg = item?.color ?? '#000000'
   return new ImageResponse(
