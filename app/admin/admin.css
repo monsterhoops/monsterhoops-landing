@@ -176,3 +176,5 @@ button.ad-row:active,.ad-list li.on{background:var(--fill3)}
 .ad-login{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:6px;padding:40px max(20px,calc(50% - 190px)) 60px;text-align:center}
 .ad-login .logo{margin-bottom:10px}.ad-login p{font-size:var(--call);line-height:1.45;color:var(--small)}
 .ad-login form{width:100%;margin-top:18px;text-align:left}.ad-login .li.list{margin-top:14px}
+/* 칸 전체를 감싸는 테두리. 글자 줄에만 두르면 카드 끝과 겹쳐요 */
+.ad-login .fd:focus-within{outline:3px solid var(--tint);outline-offset:-1px;border-radius:14px}.ad-login .fd input:focus-visible{outline:0}
