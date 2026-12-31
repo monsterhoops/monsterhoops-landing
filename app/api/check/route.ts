@@ -39,11 +39,19 @@ export async function GET(req: Request) {
     ok('초안은 사이트에 없음', !(await getPosts()).some(p => p.title === f.title))
     const many = await Promise.all([1, 2, 3, 4].map(n => call('save', { id: it.id, base: it.at, fields: { ...f, body: '겹침 ' + n } })))
     ok('겹쳐 저장', many.map(m => m.s).sort().join())
-    const jpg = new Uint8Array(Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==', 'base64'))
+    const jpg = new Uint8Array((await import('node:fs')).readFileSync(process.cwd() + '/public/img/top.jpg'))
     const ph = await call('photo', jpg); ok('사진 저장', ph.s === 200 || ph)
     if (ph.j.name) ok('사진 다시 읽기', !!(await db.file('photo/' + ph.j.name))?.length)
     if (step === 'publish') { const n = (await call('list')).j.items.find((i: { id: string }) => i.id === it.id); const p = await call('publish', { id: it.id, fields: { ...f, ...(ph.j.name && { image: ph.j.name }) }, base: n.at, slug: 'store-check' }); ok('올리기', p.s === 200 || p) }
     ok('글 하나의 모양', Object.keys(it).join())
+  }
+  if (step === 'etag') {
+    const { get, head, put } = await import('@vercel/blob')
+    for (const size of [100, 500, 1500, 5000, 40000]) {
+      const n = `try/e${size}.json`, w = await put(n, JSON.stringify({ a: '가'.repeat(size) }), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true })
+      const g = await get(n, { access: 'private', useCache: false }); await new Response(g!.stream!).text()
+      ok('etag ' + size, { put: w.etag, get: g!.blob.etag, head: (await head(n)).etag, enc: g!.headers?.get('content-encoding') })
+    }
   }
   if (step === 'clean') { const { list, del } = await import('@vercel/blob'); const b = (await list({ prefix: 'try/' })).blobs; await del(b.map(x => x.url)); fresh(); ok('시험 자료 지움', b.length) }
   void mem
