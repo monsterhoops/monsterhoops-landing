@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 import { Shell } from '@/components/shell'
-import { getContent } from '@/lib/content'
+import { getClasses } from '@/lib/content'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -23,13 +23,12 @@ const org = {
 }
 
 export default function Layout({ children, article }: { children: React.ReactNode; article: React.ReactNode }) {
-  const { classes } = getContent()
   return (
     <html lang="ko">
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>
-      <body><Shell classes={classes}>{children}{article}</Shell></body>
+      <body><Shell classes={getClasses()}>{children}{article}</Shell></body>
     </html>
   )
 }
